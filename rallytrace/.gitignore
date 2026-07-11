@@ -17,3 +17,11 @@ dist/
 
 # 日志
 *.log
+
+# Vite/tsc 编译产物（vite.config.ts 的编译输出，不应提交；运行时使用 vite.config.mjs）
+vite.config.js
+vite.config.d.ts
+*.tsbuildinfo
+
+# 临时测试文件
+test_shell_write.txt
