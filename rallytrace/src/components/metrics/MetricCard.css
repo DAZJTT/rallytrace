@@ -1,0 +1,126 @@
+.metric-card {
+  border: var(--border-width) solid var(--color-border);
+  background: var(--color-bg-card);
+  box-shadow: var(--shadow-md);
+}
+
+.metric-card-title {
+  font-size: var(--font-size-sm);
+  font-weight: 900;
+  text-transform: uppercase;
+  padding: var(--space-md);
+  border-bottom: var(--border-width) solid var(--color-border);
+  background: var(--color-text);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.metric-card-lowconf {
+  background: var(--color-accent-yellow);
+  color: var(--color-text);
+  padding: 1px 6px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.metric-card-empty {
+  padding: var(--space-xl);
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.metric-card-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+
+.metric-card-item {
+  padding: var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+  border-right: 1px solid var(--color-border);
+}
+
+.metric-card-item:nth-child(2n) {
+  border-right: none;
+}
+
+.metric-card-item:nth-child(n+3) {
+  border-bottom: none;
+}
+
+.metric-card-item-label {
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: 4px;
+}
+
+.metric-card-item-value {
+  font-size: var(--font-size-2xl);
+  font-weight: 900;
+  color: var(--color-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.metric-card-item-unit {
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--color-text-secondary);
+  margin-left: 2px;
+}
+
+.metric-card-item-desc {
+  font-size: 10px;
+  color: var(--color-text-muted);
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+.metric-card-footer {
+  padding: var(--space-md);
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.metric-card-conf {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-sm);
+}
+
+.metric-card-conf-bar {
+  flex: 1;
+  height: 8px;
+  background: var(--color-bg);
+  border: 2px solid var(--color-border);
+}
+
+.metric-card-conf-fill {
+  height: 100%;
+  background: var(--color-accent);
+  transition: width var(--transition-normal);
+}
+
+.metric-card-disclaimer {
+  font-size: 10px;
+  color: var(--color-text-muted);
+  line-height: 1.4;
+  padding: var(--space-sm);
+  background: var(--color-bg);
+  border: 2px solid var(--color-border);
+}
+
+@media (max-width: 390px) {
+  .metric-card-grid { grid-template-columns: 1fr; }
+  .metric-card-item { border-right: none; }
+  .metric-card-item:nth-child(n+3) { border-bottom: 1px solid var(--color-border); }
+  .metric-card-item:last-child { border-bottom: none; }
+}

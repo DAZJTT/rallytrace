@@ -1,0 +1,369 @@
+{
+  "schemaVersion": "1.0",
+  "notice": "示意关键帧，用于前端重放交互，不是从真实视频测量得到的三维坐标。",
+  "jointOrder": [
+    "head",
+    "leftShoulder",
+    "rightShoulder",
+    "leftElbow",
+    "rightElbow",
+    "leftWrist",
+    "rightWrist",
+    "leftHip",
+    "rightHip",
+    "leftKnee",
+    "rightKnee",
+    "leftAnkle",
+    "rightAnkle"
+  ],
+  "frames": [
+    {
+      "t": 0.0,
+      "stage": "READY",
+      "points": {
+        "head": [
+          0.5,
+          0.13
+        ],
+        "leftShoulder": [
+          0.44,
+          0.25
+        ],
+        "rightShoulder": [
+          0.56,
+          0.25
+        ],
+        "leftElbow": [
+          0.4,
+          0.38
+        ],
+        "rightElbow": [
+          0.63,
+          0.34
+        ],
+        "leftWrist": [
+          0.44,
+          0.46
+        ],
+        "rightWrist": [
+          0.7,
+          0.3
+        ],
+        "leftHip": [
+          0.46,
+          0.52
+        ],
+        "rightHip": [
+          0.55,
+          0.52
+        ],
+        "leftKnee": [
+          0.43,
+          0.7
+        ],
+        "rightKnee": [
+          0.58,
+          0.69
+        ],
+        "leftAnkle": [
+          0.39,
+          0.9
+        ],
+        "rightAnkle": [
+          0.62,
+          0.9
+        ]
+      }
+    },
+    {
+      "t": 0.25,
+      "stage": "LOAD",
+      "points": {
+        "head": [
+          0.49,
+          0.14
+        ],
+        "leftShoulder": [
+          0.43,
+          0.26
+        ],
+        "rightShoulder": [
+          0.57,
+          0.23
+        ],
+        "leftElbow": [
+          0.39,
+          0.38
+        ],
+        "rightElbow": [
+          0.66,
+          0.28
+        ],
+        "leftWrist": [
+          0.43,
+          0.46
+        ],
+        "rightWrist": [
+          0.76,
+          0.25
+        ],
+        "leftHip": [
+          0.45,
+          0.54
+        ],
+        "rightHip": [
+          0.56,
+          0.51
+        ],
+        "leftKnee": [
+          0.41,
+          0.72
+        ],
+        "rightKnee": [
+          0.59,
+          0.72
+        ],
+        "leftAnkle": [
+          0.38,
+          0.9
+        ],
+        "rightAnkle": [
+          0.63,
+          0.9
+        ]
+      }
+    },
+    {
+      "t": 0.5,
+      "stage": "FORWARD_SWING",
+      "points": {
+        "head": [
+          0.5,
+          0.13
+        ],
+        "leftShoulder": [
+          0.44,
+          0.24
+        ],
+        "rightShoulder": [
+          0.58,
+          0.28
+        ],
+        "leftElbow": [
+          0.4,
+          0.37
+        ],
+        "rightElbow": [
+          0.6,
+          0.42
+        ],
+        "leftWrist": [
+          0.45,
+          0.45
+        ],
+        "rightWrist": [
+          0.66,
+          0.48
+        ],
+        "leftHip": [
+          0.47,
+          0.52
+        ],
+        "rightHip": [
+          0.57,
+          0.54
+        ],
+        "leftKnee": [
+          0.43,
+          0.7
+        ],
+        "rightKnee": [
+          0.59,
+          0.7
+        ],
+        "leftAnkle": [
+          0.39,
+          0.9
+        ],
+        "rightAnkle": [
+          0.62,
+          0.9
+        ]
+      }
+    },
+    {
+      "t": 0.62,
+      "stage": "PEAK_PROXY",
+      "points": {
+        "head": [
+          0.51,
+          0.13
+        ],
+        "leftShoulder": [
+          0.45,
+          0.24
+        ],
+        "rightShoulder": [
+          0.59,
+          0.29
+        ],
+        "leftElbow": [
+          0.41,
+          0.37
+        ],
+        "rightElbow": [
+          0.54,
+          0.43
+        ],
+        "leftWrist": [
+          0.46,
+          0.45
+        ],
+        "rightWrist": [
+          0.45,
+          0.48
+        ],
+        "leftHip": [
+          0.48,
+          0.52
+        ],
+        "rightHip": [
+          0.58,
+          0.54
+        ],
+        "leftKnee": [
+          0.44,
+          0.69
+        ],
+        "rightKnee": [
+          0.59,
+          0.69
+        ],
+        "leftAnkle": [
+          0.4,
+          0.9
+        ],
+        "rightAnkle": [
+          0.62,
+          0.9
+        ]
+      }
+    },
+    {
+      "t": 0.78,
+      "stage": "FOLLOW_THROUGH",
+      "points": {
+        "head": [
+          0.51,
+          0.13
+        ],
+        "leftShoulder": [
+          0.46,
+          0.25
+        ],
+        "rightShoulder": [
+          0.59,
+          0.3
+        ],
+        "leftElbow": [
+          0.42,
+          0.37
+        ],
+        "rightElbow": [
+          0.49,
+          0.31
+        ],
+        "leftWrist": [
+          0.46,
+          0.45
+        ],
+        "rightWrist": [
+          0.43,
+          0.2
+        ],
+        "leftHip": [
+          0.48,
+          0.52
+        ],
+        "rightHip": [
+          0.58,
+          0.54
+        ],
+        "leftKnee": [
+          0.44,
+          0.69
+        ],
+        "rightKnee": [
+          0.59,
+          0.69
+        ],
+        "leftAnkle": [
+          0.4,
+          0.9
+        ],
+        "rightAnkle": [
+          0.62,
+          0.9
+        ]
+      }
+    },
+    {
+      "t": 1.0,
+      "stage": "RECOVERY",
+      "points": {
+        "head": [
+          0.5,
+          0.13
+        ],
+        "leftShoulder": [
+          0.44,
+          0.25
+        ],
+        "rightShoulder": [
+          0.56,
+          0.25
+        ],
+        "leftElbow": [
+          0.4,
+          0.38
+        ],
+        "rightElbow": [
+          0.61,
+          0.38
+        ],
+        "leftWrist": [
+          0.44,
+          0.46
+        ],
+        "rightWrist": [
+          0.65,
+          0.46
+        ],
+        "leftHip": [
+          0.46,
+          0.52
+        ],
+        "rightHip": [
+          0.55,
+          0.52
+        ],
+        "leftKnee": [
+          0.43,
+          0.7
+        ],
+        "rightKnee": [
+          0.58,
+          0.69
+        ],
+        "leftAnkle": [
+          0.39,
+          0.9
+        ],
+        "rightAnkle": [
+          0.62,
+          0.9
+        ]
+      }
+    }
+  ]
+}

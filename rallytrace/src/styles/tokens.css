@@ -1,0 +1,183 @@
+/* ===== RallyTrace Neubrutalism 设计 Token ===== */
+
+:root {
+  /* 基础色 */
+  --color-bg: #fef7e0;
+  --color-bg-card: #fff;
+  --color-bg-hover: #fff8e7;
+
+  /* 边框 */
+  --color-border: #1a1a2e;
+  --color-border-light: #4a4a6a;
+  --border-width: 3px;
+  --shadow-offset: 4px;
+
+  /* 文字 */
+  --color-text: #1a1a2e;
+  --color-text-secondary: #4a4a6a;
+  --color-text-muted: #888;
+
+  /* 品牌色 */
+  --color-accent: #ff6b35;
+  --color-accent-hover: #e55a2b;
+  --color-accent-blue: #2563eb;
+  --color-accent-green: #059669;
+  --color-accent-yellow: #d97706;
+
+  /* 语义色 */
+  --color-success: #059669;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
+
+  /* 圆角 */
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+
+  /* 间距 */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+
+  /* 字体 */
+  --font-family: 'Courier New', 'SF Mono', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', monospace;
+  --font-size-xs: 10px;
+  --font-size-sm: 12px;
+  --font-size-base: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 24px;
+  --font-size-3xl: 32px;
+  --font-size-4xl: 40px;
+
+  /* 阴影 - Neubrutalism 硬阴影 */
+  --shadow-sm: 3px 3px 0 0 var(--color-border);
+  --shadow-md: 4px 4px 0 0 var(--color-border);
+  --shadow-lg: 6px 6px 0 0 var(--color-border);
+
+  /* 过渡 */
+  --transition-fast: 0.1s ease;
+  --transition-normal: 0.15s ease;
+
+  /* 布局 */
+  --max-width: 1280px;
+  --header-height: 56px;
+}
+
+/* 全局重置 */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-family);
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  min-height: 100vh;
+  background-image: radial-gradient(circle, #1a1a2e 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+button {
+  font-family: var(--font-family);
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* 通用 Neubrutalism 卡片 */
+.brutal-card {
+  background: var(--color-bg-card);
+  border: var(--border-width) solid var(--color-border);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-md);
+  transition: all var(--transition-normal);
+}
+
+.brutal-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 0 var(--color-border);
+}
+
+/* 通用 Neubrutalism 按钮 */
+.brutal-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 12px 24px;
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  font-family: var(--font-family);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: var(--border-width) solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-fast);
+  cursor: pointer;
+  background: var(--color-bg-card);
+  color: var(--color-text);
+}
+
+.brutal-btn:hover {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+.brutal-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+.brutal-btn.primary {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+.brutal-btn.small {
+  padding: 6px 12px;
+  font-size: var(--font-size-xs);
+  box-shadow: 2px 2px 0 0 var(--color-border);
+}
+
+.brutal-btn.small:hover {
+  transform: translate(2px, 2px);
+}
+
+/* 标签 */
+.brutal-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: 2px solid var(--color-border);
+}
+
+/* 响应式 */
+@media (max-width: 390px) {
+  :root {
+    --font-size-base: 13px;
+    --shadow-offset: 3px;
+  }
+  .brutal-card { padding: var(--space-md); }
+  .brutal-btn { padding: 10px 18px; font-size: var(--font-size-xs); }
+}

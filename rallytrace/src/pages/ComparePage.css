@@ -1,0 +1,306 @@
+.compare {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.compare-title {
+  font-size: var(--font-size-3xl);
+  font-weight: 900;
+  text-transform: uppercase;
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.compare-subtitle {
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  color: var(--color-text-secondary);
+}
+
+.compare-section-title {
+  font-size: var(--font-size-xl);
+  font-weight: 900;
+  text-transform: uppercase;
+  margin-bottom: var(--space-md);
+  display: inline-block;
+  background: var(--color-accent);
+  color: #fff;
+  padding: 4px 12px;
+}
+
+/* 指标对比卡片 */
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-md);
+}
+
+.compare-card {
+  background: var(--color-bg-card);
+  border: var(--border-width) solid var(--color-border);
+  box-shadow: var(--shadow-md);
+}
+
+.compare-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md);
+  border-bottom: var(--border-width) solid var(--color-border);
+  background: var(--color-text);
+  color: #fff;
+}
+
+.compare-card-label {
+  font-size: var(--font-size-sm);
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.compare-card-body {
+  display: flex;
+  align-items: center;
+  padding: var(--space-lg);
+  gap: var(--space-md);
+}
+
+.compare-card-col {
+  flex: 1;
+  text-align: center;
+}
+
+.compare-card-col-label {
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: 4px;
+}
+
+.compare-card-col-value {
+  font-size: var(--font-size-3xl);
+  font-weight: 900;
+  color: var(--color-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.compare-card-col-range {
+  font-size: 10px;
+  color: var(--color-text-secondary);
+  margin-top: 4px;
+  font-weight: 700;
+}
+
+.compare-card-col-n {
+  font-size: 10px;
+  color: var(--color-text-muted);
+  margin-top: 2px;
+}
+
+.compare-card-arrow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.compare-card-change {
+  font-size: var(--font-size-base);
+  font-weight: 900;
+  padding: 2px 8px;
+  background: var(--color-bg);
+  border: 2px solid var(--color-border);
+}
+
+.compare-card-arrow-icon {
+  font-size: var(--font-size-xl);
+  font-weight: 900;
+  color: var(--color-text-muted);
+}
+
+.compare-card-conf {
+  padding: var(--space-sm) var(--space-md);
+  border-top: var(--border-width) solid var(--color-border);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  color: var(--color-text-secondary);
+  background: var(--color-bg);
+}
+
+/* 正手技术要点对比 */
+.compare-checkpoints {
+  margin-top: var(--space-md);
+}
+
+.compare-section-desc {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-md);
+  font-weight: 500;
+}
+
+.compare-cp-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-sm);
+}
+
+.compare-cp-item {
+  background: var(--color-bg-card);
+  border: var(--border-width) solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-md);
+  text-align: center;
+  transition: all var(--transition-fast);
+}
+
+.compare-cp-item:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 0 var(--color-border);
+}
+
+.compare-cp-name {
+  font-size: var(--font-size-sm);
+  font-weight: 900;
+  margin-bottom: var(--space-sm);
+  text-transform: uppercase;
+}
+
+.compare-cp-statuses {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.compare-cp-arrow {
+  font-size: var(--font-size-base);
+  font-weight: 900;
+  color: var(--color-text-muted);
+}
+
+/* 证据对比 */
+.compare-evidence {
+  margin-top: var(--space-md);
+}
+
+.compare-evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+}
+
+.compare-evidence-card {
+  background: var(--color-bg-card);
+  border: var(--border-width) solid var(--color-border);
+  box-shadow: var(--shadow-md);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.compare-evidence-header {
+  margin-bottom: var(--space-xs);
+}
+
+.compare-evidence-text {
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+.compare-evidence-pairs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.compare-evidence-caveat {
+  font-size: 10px;
+  color: var(--color-text-muted);
+  font-weight: 700;
+  margin-top: auto;
+  padding-top: var(--space-sm);
+}
+
+/* 训练卡 */
+.compare-training-card {
+  background: var(--color-bg-card);
+  border: var(--border-width) solid var(--color-border);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-xl);
+}
+
+.compare-training-header {
+  margin-bottom: var(--space-md);
+}
+
+.compare-training-instruction {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  line-height: 1.7;
+  margin-bottom: var(--space-md);
+  padding: var(--space-md);
+  background: rgba(255, 107, 53, 0.08);
+  border: 2px solid var(--color-accent);
+}
+
+.compare-training-reason {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-lg);
+  font-weight: 500;
+}
+
+.compare-training-actions {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+/* 科学边界 */
+.compare-boundary {
+  background: var(--color-bg-card);
+  border: var(--border-width) solid var(--color-border);
+  box-shadow: var(--shadow-md);
+  padding: var(--space-lg);
+}
+
+.compare-boundary h3 {
+  font-size: var(--font-size-base);
+  font-weight: 900;
+  text-transform: uppercase;
+  margin-bottom: var(--space-sm);
+}
+
+.compare-boundary p {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+.compare-footer {
+  padding-top: var(--space-lg);
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .compare-grid { grid-template-columns: 1fr; }
+  .compare-cp-grid { grid-template-columns: repeat(2, 1fr); }
+  .compare-evidence-grid { grid-template-columns: 1fr; }
+  .compare-card-body { flex-direction: column; }
+  .compare-card-arrow { flex-direction: row; }
+}
+
+@media (max-width: 390px) {
+  .compare-title { font-size: var(--font-size-2xl); }
+  .compare-card-col-value { font-size: var(--font-size-2xl); }
+  .compare-cp-grid { grid-template-columns: 1fr; }
+  .compare-training-card { padding: var(--space-md); }
+}

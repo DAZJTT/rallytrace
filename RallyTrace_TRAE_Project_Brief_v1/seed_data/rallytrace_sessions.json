@@ -1,0 +1,597 @@
+{
+  "player": {
+    "id": "demo-player-01",
+    "displayName": "示例球员",
+    "handedness": "RIGHT"
+  },
+  "sessions": [
+    {
+      "id": "session-baseline",
+      "title": "第 1 周基线",
+      "date": "2026-06-10",
+      "captureMode": "REAR_OBLIQUE_45",
+      "videoUrl": "/demo/tennis-baseline.mp4",
+      "quality": {
+        "fps": 30,
+        "width": 1280,
+        "height": 720,
+        "cameraStability": 0.91,
+        "fullBodyVisibility": 0.88,
+        "medianLandmarkConfidence": 0.84,
+        "candidateStrokeCount": 9,
+        "passed": true,
+        "warnings": [
+          "1 个候选片段被用户判定为误检"
+        ]
+      },
+      "strokes": [
+        {
+          "id": "b01",
+          "startSec": 2.0,
+          "peakSec": 3.1,
+          "endSec": 4.5,
+          "detectionConfidence": 0.82,
+          "userStatus": "VALID",
+          "metrics": {
+            "strokeId": "b01",
+            "confidence": 0.82,
+            "kneeLoadAngleDeg": 74,
+            "shoulderTurnProxyDeg": 18,
+            "hipTurnProxyDeg": 8,
+            "separationProxyDeg": 12,
+            "loadDurationMs": 420,
+            "forwardSwingDurationMs": 360,
+            "followThroughDurationMs": 520,
+            "recoveryDurationMs": 690,
+            "wristPositionAtPeak": {
+              "xShoulderWidths": 0.62,
+              "yShoulderWidths": -0.18
+            },
+            "followThroughCompleteness": 0.72
+          }
+        },
+        {
+          "id": "b02",
+          "startSec": 6.2,
+          "peakSec": 7.3,
+          "endSec": 8.7,
+          "detectionConfidence": 0.79,
+          "userStatus": "VALID",
+          "metrics": {
+            "strokeId": "b02",
+            "confidence": 0.79,
+            "kneeLoadAngleDeg": 78,
+            "shoulderTurnProxyDeg": 15,
+            "hipTurnProxyDeg": 8,
+            "separationProxyDeg": 10,
+            "loadDurationMs": 450,
+            "forwardSwingDurationMs": 375,
+            "followThroughDurationMs": 520,
+            "recoveryDurationMs": 720,
+            "wristPositionAtPeak": {
+              "xShoulderWidths": 0.64,
+              "yShoulderWidths": -0.19
+            },
+            "followThroughCompleteness": 0.68
+          }
+        },
+        {
+          "id": "b03",
+          "startSec": 10.4,
+          "peakSec": 11.5,
+          "endSec": 12.9,
+          "detectionConfidence": 0.85,
+          "userStatus": "VALID",
+          "metrics": {
+            "strokeId": "b03",
+            "confidence": 0.85,
+            "kneeLoadAngleDeg": 71,
+            "shoulderTurnProxyDeg": 20,
+            "hipTurnProxyDeg": 8,
+            "separationProxyDeg": 14,
+            "loadDurationMs": 405,
+            "forwardSwingDurationMs": 350,
+            "followThroughDurationMs": 520,
+            "recoveryDurationMs": 670,
+            "wristPositionAtPeak": {
+              "xShoulderWidths": 0.66,
+              "yShoulderWidths": -0.2
+            },
+            "followThroughCompleteness": 0.75
+          }
+        },
+        {
+          "id": "b04",
+          "startSec": 14.6,
+          "peakSec": 15.7,
+          "endSec": 17.1,
+          "detectionConfidence": 0.77,
+          "userStatus": "VALID",
+          "metrics": {
+            "strokeId": "b04",
+            "confidence": 0.77,
+            "kneeLoadAngleDeg": 80,
+            "shoulderTurnProxyDeg": 13,
+            "hipTurnProxyDeg": 8,
+            "separationProxyDeg": 9,
+            "loadDurationMs": 470,
+            "forwardSwingDurationMs": 390,
+            "followThroughDurationMs": 520,
+            "recoveryDurationMs": 750,
+            "wristPositionAtPeak": {
+              "xShoulderWidths": 0.68,
+              "yShoulderWidths": -0.18
+            },
+            "followThroughCompleteness": 0.64
+          }
+        },
+        {
+          "id": "b05",
+          "startSec": 18.8,
+          "peakSec": 19.9,
+          "endSec": 21.3,
+          "detectionConfidence": 0.83,
+          "userStatus": "VALID",
+          "metrics": {
+            "strokeId": "b05",
+            "confidence": 0.83,
+            "kneeLoadAngleDeg": 76,
+            "shoulderTurnProxyDeg": 17,
+            "hipTurnProxyDeg": 8,
+            "separationProxyDeg": 11,
+            "loadDurationMs": 438,
+            "forwardSwingDurationMs": 365,
+            "followThroughDurationMs": 520,
+            "recoveryDurationMs": 705,
+            "wristPositionAtPeak": {
+              "xShoulderWidths": 0.7,
+              "yShoulderWidths": -0.19
+            },
+            "followThroughCompleteness": 0.7
+          }
+        },
+        {
+          "id": "b06",
+          "startSec": 23.0,
+          "peakSec": 24.1,
+          "endSec": 25.5,
+          "detectionConfidence": 0.84,
+          "userStatus": "VALID",
+          "metrics": {
+            "strokeId": "b06",
+            "confidence": 0.84,
+            "kneeLoadAngleDeg": 73,
+            "shoulderTurnProxyDeg": 19,
+            "hipTurnProxyDeg": 8,
+            "separationProxyDeg": 13,
+            "loadDurationMs": 415,
+            "forwardSwingDurationMs": 355,
+            "followThroughDurationMs": 520,
+            "recoveryDurationMs": 680,
+            "wristPositionAtPeak": {
+              "xShoulderWidths": 0.72,
+              "yShoulderWidths": -0.2
+            },
+            "followThroughCompleteness": 0.74
+          }
+        },
+        {
+          "id": "b07",
+          "startSec": 27.2,
+          "peakSec": 28.3,
+          "endSec": 29.7,
+          "detectionConfidence": 0.78,
+          "userStatus": "VALID",
+          "metrics": {
+            "strokeId": "b07",
+            "confidence": 0.78,
+            "kneeLoadAngleDeg": 79,
+            "shoulderTurnProxyDeg": 14,
+            "hipTurnProxyDeg": 8,
+            "separationProxyDeg": 9,
+            "loadDurationMs": 462,
+            "forwardSwingDurationMs": 382,
+            "followThroughDurationMs": 520,
+            "recoveryDurationMs": 735,
+            "wristPositionAtPeak": {
+              "xShoulderWidths": 0.74,
+              "yShoulderWidths": -0.18
+            },
+            "followThroughCompleteness": 0.66
+          }
+        },
+        {
+          "id": "b08",
+          "startSec": 31.4,
+          "peakSec": 32.5,
+          "endSec": 33.9,
+          "detectionConfidence": 0.82,
+          "userStatus": "VALID",
+          "metrics": {
+            "strokeId": "b08",
+            "confidence": 0.82,
+            "kneeLoadAngleDeg": 75,
+            "shoulderTurnProxyDeg": 16,
+            "hipTurnProxyDeg": 8,
+            "separationProxyDeg": 12,
+            "loadDurationMs": 430,
+            "forwardSwingDurationMs": 360,
+            "followThroughDurationMs": 520,
+            "recoveryDurationMs": 700,
+            "wristPositionAtPeak": {
+              "xShoulderWidths": 0.76,
+              "yShoulderWidths": -0.19
+            },
+            "followThroughCompleteness": 0.71
+          }
+        }
+      ]
+    },
+    {
+      "id": "session-current",
+      "title": "第 4 周复测",
+      "date": "2026-07-08",
+      "captureMode": "REAR_OBLIQUE_45",
+      "videoUrl": "/demo/tennis-current.mp4",
+      "quality": {
+        "fps": 30,
+        "width": 1280,
+        "height": 720,
+        "cameraStability": 0.93,
+        "fullBodyVisibility": 0.91,
+        "medianLandmarkConfidence": 0.87,
+        "candidateStrokeCount": 11,
+        "passed": true,
+        "warnings": [
+          "1 个低置信片段未计入指标"
+        ]
+      },
+      "strokes": [
+        {
+          "id": "c01",
+          "startSec": 2.0,
+          "peakSec": 3.1,
+          "endSec": 4.5,
+          "detectionConfidence": 0.87,
+          "userStatus": "VALID",
+          "metrics": {
+            "strokeId": "c01",
+            "confidence": 0.87,
+            "kneeLoadAngleDeg": 72,
+            "shoulderTurnProxyDeg": 22,
+            "hipTurnProxyDeg": 8,
+            "separationProxyDeg": 16,
+            "loadDurationMs": 385,
+            "forwardSwingDurationMs": 330,
+            "followThroughDurationMs": 560,
+            "recoveryDurationMs": 560,
+            "wristPositionAtPeak": {
+              "xShoulderWidths": 0.62,
+              "yShoulderWidths": -0.18
+            },
+            "followThroughCompleteness": 0.82
+          }
+        },
+        {
+          "id": "c02",
+          "startSec": 6.2,
+          "peakSec": 7.3,
+          "endSec": 8.7,
+          "detectionConfidence": 0.86,
+          "userStatus": "VALID",
+          "metrics": {
+            "strokeId": "c02",
+            "confidence": 0.86,
+            "kneeLoadAngleDeg": 74,
+            "shoulderTurnProxyDeg": 21,
+            "hipTurnProxyDeg": 8,
+            "separationProxyDeg": 15,
+            "loadDurationMs": 395,
+            "forwardSwingDurationMs": 335,
+            "followThroughDurationMs": 560,
+            "recoveryDurationMs": 575,
+            "wristPositionAtPeak": {
+              "xShoulderWidths": 0.64,
+              "yShoulderWidths": -0.19
+            },
+            "followThroughCompleteness": 0.8
+          }
+        },
+        {
+          "id": "c03",
+          "startSec": 10.4,
+          "peakSec": 11.5,
+          "endSec": 12.9,
+          "detectionConfidence": 0.89,
+          "userStatus": "VALID",
+          "metrics": {
+            "strokeId": "c03",
+            "confidence": 0.89,
+            "kneeLoadAngleDeg": 70,
+            "shoulderTurnProxyDeg": 24,
+            "hipTurnProxyDeg": 8,
+            "separationProxyDeg": 18,
+            "loadDurationMs": 372,
+            "forwardSwingDurationMs": 320,
+            "followThroughDurationMs": 560,
+            "recoveryDurationMs": 545,
+            "wristPositionAtPeak": {
+              "xShoulderWidths": 0.66,
+              "yShoulderWidths": -0.2
+            },
+            "followThroughCompleteness": 0.85
+          }
+        },
+        {
+          "id": "c04",
+          "startSec": 14.6,
+          "peakSec": 15.7,
+          "endSec": 17.1,
+          "detectionConfidence": 0.84,
+          "userStatus": "VALID",
+          "metrics": {
+            "strokeId": "c04",
+            "confidence": 0.84,
+            "kneeLoadAngleDeg": 76,
+            "shoulderTurnProxyDeg": 19,
+            "hipTurnProxyDeg": 8,
+            "separationProxyDeg": 14,
+            "loadDurationMs": 410,
+            "forwardSwingDurationMs": 342,
+            "followThroughDurationMs": 560,
+            "recoveryDurationMs": 590,
+            "wristPositionAtPeak": {
+              "xShoulderWidths": 0.68,
+              "yShoulderWidths": -0.18
+            },
+            "followThroughCompleteness": 0.78
+          }
+        },
+        {
+          "id": "c05",
+          "startSec": 18.8,
+          "peakSec": 19.9,
+          "endSec": 21.3,
+          "detectionConfidence": 0.88,
+          "userStatus": "VALID",
+          "metrics": {
+            "strokeId": "c05",
+            "confidence": 0.88,
+            "kneeLoadAngleDeg": 73,
+            "shoulderTurnProxyDeg": 23,
+            "hipTurnProxyDeg": 8,
+            "separationProxyDeg": 17,
+            "loadDurationMs": 388,
+            "forwardSwingDurationMs": 328,
+            "followThroughDurationMs": 560,
+            "recoveryDurationMs": 565,
+            "wristPositionAtPeak": {
+              "xShoulderWidths": 0.7,
+              "yShoulderWidths": -0.19
+            },
+            "followThroughCompleteness": 0.83
+          }
+        },
+        {
+          "id": "c06",
+          "startSec": 23.0,
+          "peakSec": 24.1,
+          "endSec": 25.5,
+          "detectionConfidence": 0.9,
+          "userStatus": "VALID",
+          "metrics": {
+            "strokeId": "c06",
+            "confidence": 0.9,
+            "kneeLoadAngleDeg": 71,
+            "shoulderTurnProxyDeg": 25,
+            "hipTurnProxyDeg": 8,
+            "separationProxyDeg": 19,
+            "loadDurationMs": 365,
+            "forwardSwingDurationMs": 318,
+            "followThroughDurationMs": 560,
+            "recoveryDurationMs": 538,
+            "wristPositionAtPeak": {
+              "xShoulderWidths": 0.72,
+              "yShoulderWidths": -0.2
+            },
+            "followThroughCompleteness": 0.86
+          }
+        },
+        {
+          "id": "c07",
+          "startSec": 27.2,
+          "peakSec": 28.3,
+          "endSec": 29.7,
+          "detectionConfidence": 0.85,
+          "userStatus": "VALID",
+          "metrics": {
+            "strokeId": "c07",
+            "confidence": 0.85,
+            "kneeLoadAngleDeg": 75,
+            "shoulderTurnProxyDeg": 20,
+            "hipTurnProxyDeg": 8,
+            "separationProxyDeg": 15,
+            "loadDurationMs": 402,
+            "forwardSwingDurationMs": 338,
+            "followThroughDurationMs": 560,
+            "recoveryDurationMs": 582,
+            "wristPositionAtPeak": {
+              "xShoulderWidths": 0.74,
+              "yShoulderWidths": -0.18
+            },
+            "followThroughCompleteness": 0.79
+          }
+        },
+        {
+          "id": "c08",
+          "startSec": 31.4,
+          "peakSec": 32.5,
+          "endSec": 33.9,
+          "detectionConfidence": 0.88,
+          "userStatus": "VALID",
+          "metrics": {
+            "strokeId": "c08",
+            "confidence": 0.88,
+            "kneeLoadAngleDeg": 72,
+            "shoulderTurnProxyDeg": 22,
+            "hipTurnProxyDeg": 8,
+            "separationProxyDeg": 16,
+            "loadDurationMs": 380,
+            "forwardSwingDurationMs": 325,
+            "followThroughDurationMs": 560,
+            "recoveryDurationMs": 552,
+            "wristPositionAtPeak": {
+              "xShoulderWidths": 0.76,
+              "yShoulderWidths": -0.19
+            },
+            "followThroughCompleteness": 0.84
+          }
+        },
+        {
+          "id": "c09",
+          "startSec": 35.6,
+          "peakSec": 36.7,
+          "endSec": 38.1,
+          "detectionConfidence": 0.82,
+          "userStatus": "VALID",
+          "metrics": {
+            "strokeId": "c09",
+            "confidence": 0.82,
+            "kneeLoadAngleDeg": 77,
+            "shoulderTurnProxyDeg": 18,
+            "hipTurnProxyDeg": 8,
+            "separationProxyDeg": 13,
+            "loadDurationMs": 418,
+            "forwardSwingDurationMs": 348,
+            "followThroughDurationMs": 560,
+            "recoveryDurationMs": 605,
+            "wristPositionAtPeak": {
+              "xShoulderWidths": 0.78,
+              "yShoulderWidths": -0.2
+            },
+            "followThroughCompleteness": 0.76
+          }
+        },
+        {
+          "id": "c10",
+          "startSec": 39.8,
+          "peakSec": 40.9,
+          "endSec": 42.3,
+          "detectionConfidence": 0.87,
+          "userStatus": "VALID",
+          "metrics": {
+            "strokeId": "c10",
+            "confidence": 0.87,
+            "kneeLoadAngleDeg": 73,
+            "shoulderTurnProxyDeg": 23,
+            "hipTurnProxyDeg": 8,
+            "separationProxyDeg": 17,
+            "loadDurationMs": 390,
+            "forwardSwingDurationMs": 330,
+            "followThroughDurationMs": 560,
+            "recoveryDurationMs": 568,
+            "wristPositionAtPeak": {
+              "xShoulderWidths": 0.8,
+              "yShoulderWidths": -0.18
+            },
+            "followThroughCompleteness": 0.82
+          }
+        }
+      ]
+    }
+  ],
+  "comparison": {
+    "baselineSessionId": "session-baseline",
+    "currentSessionId": "session-current",
+    "evidence": [
+      {
+        "metricId": "recoveryDurationMs",
+        "status": "STABLE_IMPROVEMENT",
+        "baseline": {
+          "sampleCount": 8,
+          "median": 702.5,
+          "q1": 682.5,
+          "q3": 731.3,
+          "confidence": 0.82
+        },
+        "current": {
+          "sampleCount": 10,
+          "median": 566.5,
+          "q1": 553.3,
+          "q3": 584.0,
+          "confidence": 0.87
+        },
+        "representativePairs": [
+          {
+            "baselineStrokeId": "b05",
+            "currentStrokeId": "c10"
+          },
+          {
+            "baselineStrokeId": "b03",
+            "currentStrokeId": "c08"
+          },
+          {
+            "baselineStrokeId": "b07",
+            "currentStrokeId": "c04"
+          }
+        ],
+        "explanation": "回位时间中位数缩短约 136ms，且 8/10 次本次击球落在新的较快区间。",
+        "caveat": "仅适用于相同机位下的个人比较。"
+      },
+      {
+        "metricId": "forwardSwingDurationMs",
+        "status": "POSSIBLE_IMPROVEMENT",
+        "baseline": {
+          "sampleCount": 8,
+          "median": 362.5,
+          "q1": 356.3,
+          "q3": 380.3,
+          "confidence": 0.82
+        },
+        "current": {
+          "sampleCount": 10,
+          "median": 331.5,
+          "q1": 324.3,
+          "q3": 339.0,
+          "confidence": 0.87
+        },
+        "representativePairs": [
+          {
+            "baselineStrokeId": "b02",
+            "currentStrokeId": "c02"
+          }
+        ],
+        "explanation": "向前挥拍阶段更集中，但样本差异仍受喂球节奏影响。",
+        "caveat": "不代表真实球拍速度。"
+      },
+      {
+        "metricId": "kneeLoadAngleDeg",
+        "status": "NO_CLEAR_CHANGE",
+        "baseline": {
+          "sampleCount": 8,
+          "median": 75.5,
+          "q1": 73.5,
+          "q3": 78.5,
+          "confidence": 0.81
+        },
+        "current": {
+          "sampleCount": 10,
+          "median": 73.0,
+          "q1": 71.8,
+          "q3": 75.3,
+          "confidence": 0.86
+        },
+        "representativePairs": [],
+        "explanation": "本次膝部加载略有变化，但未达到稳定改善阈值。",
+        "caveat": "二维角度受拍摄视角影响。"
+      }
+    ],
+    "nextFocus": {
+      "title": "继续巩固击球后回位",
+      "instruction": "下一次保持同一机位，目标是在至少 6/8 次正手中，于关键峰值后约 0.6 秒内恢复稳定站位。",
+      "metricId": "recoveryDurationMs"
+    }
+  },
+  "schemaVersion": "1.1",
+  "demoNotice": "本数据为初赛交互演示用预计算样例，不代表对任意上传视频完成了自动医学或生物力学诊断。"
+}

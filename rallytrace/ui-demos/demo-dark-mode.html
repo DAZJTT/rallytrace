@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RallyTrace - Dark Mode 风格</title>
+  <style>
+    :root {
+      --bg-primary: #0f1117;
+      --bg-secondary: #1a1d27;
+      --bg-card: #212433;
+      --bg-hover: #2a2e3d;
+      --border: #2e3344;
+      --text-primary: #e8ecf1;
+      --text-secondary: #8b95a5;
+      --text-muted: #5c6575;
+      --accent: #4f8ff7;
+      --accent-glow: rgba(79, 143, 247, 0.15);
+      --success: #34d399;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+      --transition: 0.2s ease;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .header {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-secondary);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--accent);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .nav-links { display: flex; gap: 24px; }
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--text-primary); }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 48px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, var(--text-primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero .subtitle {
+      font-size: 18px;
+      color: var(--text-secondary);
+      max-width: 560px;
+      margin: 0 auto 32px;
+      line-height: 1.7;
+    }
+
+    .hero .tagline {
+      display: inline-block;
+      background: var(--accent-glow);
+      color: var(--accent);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 20px;
+      border: 1px solid rgba(79, 143, 247, 0.2);
+    }
+
+    /* Buttons */
+    .btn-group { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    .btn {
+      padding: 12px 28px;
+      border-radius: var(--radius-sm);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+      border: none;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 16px var(--accent-glow);
+    }
+    .btn-primary:hover {
+      background: #3d7de5;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 24px var(--accent-glow);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { background: var(--bg-hover); border-color: var(--text-muted); }
+
+    /* Section */
+    .section { padding: 48px 0; }
+    .section h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .section .section-desc {
+      color: var(--text-secondary);
+      font-size: 14px;
+      margin-bottom: 32px;
+    }
+
+    /* Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: all var(--transition);
+    }
+    .card:hover {
+      border-color: var(--text-muted);
+      box-shadow: var(--shadow);
+      transform: translateY(-2px);
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 14px;
+    }
+    .card-icon.blue { background: var(--accent-glow); color: var(--accent); }
+    .card-icon.green { background: rgba(52, 211, 153, 0.15); color: var(--success); }
+    .card-icon.yellow { background: rgba(251, 191, 36, 0.15); color: var(--warning); }
+    .card-icon.red { background: rgba(248, 113, 113, 0.15); color: var(--danger); }
+
+    .card h3 { font-size: 16px; margin-bottom: 6px; }
+    .card p { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+
+    /* Steps */
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .step {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: center;
+      position: relative;
+    }
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 auto 12px;
+    }
+    .step h4 { font-size: 14px; margin-bottom: 4px; }
+    .step p { font-size: 12px; color: var(--text-secondary); }
+
+    /* Metrics Preview */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .metric-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+    }
+
+    .metric-value {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric-change {
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+    .metric-change.up { color: var(--success); }
+    .metric-change.down { color: var(--success); }
+    .metric-change.stable { color: var(--warning); }
+
+    .metric-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .metric-confidence {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* Boundary */
+    .boundary {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-top: 32px;
+    }
+
+    .boundary h3 {
+      font-size: 15px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .boundary-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .boundary-item {
+      font-size: 13px;
+      color: var(--text-secondary);
+      padding: 6px 0;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .boundary-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 12px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--border);
+    }
+
+    .boundary-item.ok::before { background: var(--success); }
+    .boundary-item.no::before { background: var(--danger); }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 48px;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 48px 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 28px; }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+      .card-grid { grid-template-columns: 1fr; }
+      .boundary-list { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 390px) {
+      .hero { padding: 40px 0 32px; }
+      .hero h1 { font-size: 24px; }
+      .btn-group { flex-direction: column; align-items: stretch; }
+      .btn { justify-content: center; }
+      .steps { grid-template-columns: 1fr; }
+      .metrics-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="logo">
+        <div class="logo-icon">🎾</div>
+        RallyTrace
+      </div>
+      <nav class="nav-links">
+        <a href="#">首页</a>
+        <a href="#">拍摄引导</a>
+        <a href="#">示例球员</a>
+        <a href="#">关于</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="tagline">一拍一成长</div>
+        <h1>看见你的每一次进步</h1>
+        <p class="subtitle">
+          自动整理固定机位正手训练中的候选击球，用可解释的个人指标比较两次训练，展示最能够证明变化的前后证据。
+        </p>
+        <div class="btn-group">
+          <a href="#" class="btn btn-primary">🎯 体验示例球员</a>
+          <a href="#" class="btn btn-secondary">📤 上传自己的视频（实验性）</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="divider"></div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <h2>拍摄规范</h2>
+        <p class="section-desc">为保证分析质量，请按以下规范拍摄训练视频</p>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <h4>后侧约 45°</h4>
+            <p>手机架设在球员后侧约 45° 位置</p>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <h4>全身入镜</h4>
+            <p>确保全身和完整挥拍范围在画面内</p>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <h4>固定机位</h4>
+            <p>使用三脚架固定，不跟拍不移动</p>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <h4>保持一致</h4>
+            <p>每次复测尽量保持同一位置和条件</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>分析指标</h2>
+        <p class="section-desc">只展示四项核心指标，每项包含中位数、离散度和置信度</p>
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="section-label">回位时间</div>
+            <div class="metric-value">566<span style="font-size:16px;font-weight:400;color:var(--text-secondary)">ms</span></div>
+            <div class="metric-change down">↓ 136ms 改善</div>
+            <div class="metric-label">中位数 · 10 样本</div>
+            <div class="metric-confidence">置信度 0.87</div>
+          </div>
+          <div class="metric-card">
+            <div class="section-label">随挥完整度</div>
+            <div class="metric-value">0.82</div>
+            <div class="metric-change up">↑ 0.10 改善</div>
+            <div class="metric-label">代理值 · 10 样本</div>
+            <div class="metric-confidence">置信度 0.87</div>
+          </div>
+          <div class="metric-card">
+            <div class="section-label">膝部加载角度</div>
+            <div class="metric-value">73<span style="font-size:16px;font-weight:400;color:var(--text-secondary)">°</span></div>
+            <div class="metric-change stable">→ 无明显变化</div>
+            <div class="metric-label">二维趋势 · 10 样本</div>
+            <div class="metric-confidence">置信度 0.86</div>
+          </div>
+          <div class="metric-card">
+            <div class="section-label">肩髋分离代理</div>
+            <div class="metric-value">16<span style="font-size:16px;font-weight:400;color:var(--text-secondary)">°</span></div>
+            <div class="metric-change up">↑ 4° 改善</div>
+            <div class="metric-label">二维代理 · 10 样本</div>
+            <div class="metric-confidence">置信度 0.87</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>核心功能</h2>
+        <p class="section-desc">从训练到对比，完整闭环</p>
+        <div class="card-grid">
+          <div class="card">
+            <div class="card-icon blue">🔍</div>
+            <h3>候选击球识别</h3>
+            <p>自动整理训练中的正手击球片段，支持标记有效或排除误检</p>
+          </div>
+          <div class="card">
+            <div class="card-icon green">📊</div>
+            <h3>个人指标分布</h3>
+            <p>展示四项指标的中位数、离散度和置信度，不输出单一总分</p>
+          </div>
+          <div class="card">
+            <div class="card-icon yellow">🔄</div>
+            <h3>前后对比</h3>
+            <p>同步对比两次训练，自动选择三组最能说明变化的前后证据</p>
+          </div>
+          <div class="card">
+            <div class="card-icon red">🎯</div>
+            <h3>训练卡</h3>
+            <p>基于确定性规则生成下一次训练重点，包含可测量目标</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="boundary">
+          <h3>⚠️ 科学边界</h3>
+          <div class="boundary-list">
+            <div class="boundary-item ok">只分析固定机位、单人、正手训练</div>
+            <div class="boundary-item ok">只做同一个人的纵向比较</div>
+            <div class="boundary-item ok">显示指标分布，不输出单一总分</div>
+            <div class="boundary-item ok">低置信度指标有明显说明</div>
+            <div class="boundary-item no">不输出球速、旋转、拍面角</div>
+            <div class="boundary-item no">不做伤病诊断</div>
+            <div class="boundary-item no">不与职业运动员比较</div>
+            <div class="boundary-item no">不承诺三维动作捕捉精度</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      RallyTrace 一拍一成长 · 初赛 Demo · 仅用于个人纵向比较
+    </div>
+  </footer>
+</body>
+</html>

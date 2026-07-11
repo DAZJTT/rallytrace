@@ -1,0 +1,176 @@
+.trend-chart {
+  border: 3px solid var(--color-text, #1a1a1a);
+  box-shadow: 6px 6px 0 var(--color-text, #1a1a1a);
+  background: var(--color-bg, #fff);
+  padding: 16px;
+}
+
+.trend-chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono, monospace);
+  font-weight: 900;
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--color-text, #1a1a1a);
+}
+
+.trend-chart-count {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-text-muted, #666);
+}
+
+.trend-chart-empty {
+  text-align: center;
+  padding: 24px;
+  font-family: var(--font-mono, monospace);
+  color: var(--color-text-muted, #666);
+}
+
+.trend-chart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.trend-chart-item {
+  border: 2px solid var(--color-text, #1a1a1a);
+  background: var(--color-bg, #fff);
+  padding: 8px;
+}
+
+.trend-chart-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 4px;
+}
+
+.trend-chart-item-label {
+  font-family: var(--font-mono, monospace);
+  font-weight: 900;
+  font-size: 0.85rem;
+}
+
+.trend-chart-item-unit {
+  font-size: 0.7rem;
+  color: var(--color-text-muted, #666);
+  font-family: var(--font-mono, monospace);
+}
+
+.trend-chart-svg {
+  width: 100%;
+  height: 60px;
+  display: block;
+  cursor: crosshair;
+}
+
+.trend-chart-point {
+  cursor: pointer;
+  transition: r 0.15s;
+}
+
+.trend-chart-point:hover {
+  r: 3;
+}
+
+.trend-chart-item-range {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.65rem;
+  font-family: var(--font-mono, monospace);
+  color: var(--color-text-muted, #666);
+  margin-top: 2px;
+}
+
+.trend-chart-hint {
+  margin-top: 10px;
+  font-size: 0.75rem;
+  font-family: var(--font-mono, monospace);
+  color: var(--color-text-muted, #666);
+  text-align: center;
+}
+
+/* AI 教练解读区域 */
+.ai-coach {
+  border: 3px solid var(--color-text, #1a1a1a);
+  box-shadow: 6px 6px 0 var(--color-text, #1a1a1a);
+  background: var(--color-bg, #fff);
+  padding: 16px;
+  margin-top: 16px;
+}
+
+.ai-coach-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono, monospace);
+  font-weight: 900;
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--color-text, #1a1a1a);
+}
+
+.ai-coach-source {
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border: 2px solid var(--color-text, #1a1a1a);
+  font-family: var(--font-mono, monospace);
+  font-weight: 700;
+}
+
+.ai-coach-source.ai {
+  background: var(--color-accent, #ff6b35);
+  color: #fff;
+}
+
+.ai-coach-source.rule {
+  background: var(--color-bg, #fff);
+}
+
+.ai-coach-text {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  font-family: var(--font-mono, monospace);
+}
+
+.ai-coach-loading {
+  text-align: center;
+  padding: 16px;
+  font-family: var(--font-mono, monospace);
+  color: var(--color-text-muted, #666);
+}
+
+.ai-coach-btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 6px 14px;
+  border: 2px solid var(--color-text, #1a1a1a);
+  box-shadow: 3px 3px 0 var(--color-text, #1a1a1a);
+  background: var(--color-accent, #ff6b35);
+  color: #fff;
+  font-family: var(--font-mono, monospace);
+  font-weight: 900;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+.ai-coach-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--color-text, #1a1a1a);
+}
+
+.ai-coach-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--color-text, #1a1a1a);
+}
+
+.ai-coach-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
