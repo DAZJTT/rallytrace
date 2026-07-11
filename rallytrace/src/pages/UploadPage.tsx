@@ -15,7 +15,7 @@ import { useNavigate } from 'react-router-dom';
 import { Layout } from '../components/layout/Layout';
 import { VideoUploader } from '../components/upload/VideoUploader';
 import type { TrainingSession, StrokeRep, PoseFrame, CaptureMode } from '../data/types';
-import type { VideoProcessResult } from '../services/videoProcessor';
+import { processVideo, type VideoProcessResult } from '../services/videoProcessor';
 import './UploadPage.css';
 
 /** sessionStorage 键名 */
@@ -97,7 +97,6 @@ export function UploadPage() {
 
   // 加载示例视频
   const handleLoadSample = useCallback(async () => {
-    const { processVideo } = await import('../services/videoProcessor');
     try {
       // 获取示例视频
       const response = await fetch('/sample/tennis-forehand.mp4');

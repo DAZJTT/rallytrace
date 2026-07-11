@@ -20,6 +20,7 @@ export function Layout({ children }: LayoutProps) {
           <Link to="/setup">拍摄引导</Link>
           <Link to="/session/session-baseline">示例球员</Link>
           <Link to="/compare">前后对比</Link>
+          <Link to="/timeline">进度时间线</Link>
         </nav>
       </header>
       <main className="layout-main">{children}</main>

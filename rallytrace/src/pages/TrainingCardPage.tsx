@@ -1,8 +1,8 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Layout } from '../components/layout/Layout';
 import { loadSeedData } from '../data/loader';
-import { selectNextTrainingFocus } from '../services/training';
+import { selectNextTrainingFocus, selectTopTrainingFocuses } from '../services/training';
 import './TrainingCardPage.css';
 
 export function TrainingCardPage() {
@@ -16,10 +16,59 @@ export function TrainingCardPage() {
     [baseline, current]
   );
 
+  const topFocuses = useMemo(
+    () => selectTopTrainingFocuses(baseline, current, 3),
+    [baseline, current]
+  );
+
+  // 本地勾选状态（今日3件事完成情况）
+  const [checked, setChecked] = useState<boolean[]>(() => topFocuses.map(() => false));
+  const completedCount = checked.filter(Boolean).length;
+
   return (
     <Layout>
       <div className="training">
         <h1 className="training-title">下一次训练卡</h1>
+
+        {/* 今日 3 件事聚焦强化 */}
+        <section className="training-top3">
+          <div className="training-top3-header">
+            <h2 className="training-top3-title">🎯 今日 3 件事</h2>
+            <span className="training-top3-progress">
+              已完成 {completedCount}/{topFocuses.length}
+            </span>
+          </div>
+          <p className="training-top3-hint">
+            一次训练只聚焦以下 3 件事，完成一项勾选一项。新手切忌一次改太多。
+          </p>
+          <ol className="training-top3-list">
+            {topFocuses.map((item, idx) => (
+              <li
+                key={item.metricId}
+                className={`training-top3-item ${checked[idx] ? 'checked' : ''} ${item.improved ? 'improved' : 'focus'}`}
+              >
+                <label className="training-top3-label">
+                  <input
+                    type="checkbox"
+                    checked={checked[idx]}
+                    onChange={(e) => {
+                      setChecked((prev) => prev.map((v, i) => (i === idx ? e.target.checked : v)));
+                    }}
+                  />
+                  <span className="training-top3-num">{idx + 1}</span>
+                  <span className="training-top3-name">{item.title}</span>
+                  <span className={`brutal-tag ${item.improved ? 'tag-stable' : 'tag-focus'}`}>
+                    {item.improved ? '巩固' : '重点'}
+                  </span>
+                </label>
+                <div className="training-top3-instruction">{item.instruction}</div>
+                <div className="training-top3-reason">
+                  {item.reason}（变化 {item.changePercent > 0 ? '+' : ''}{item.changePercent.toFixed(1)}%）
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
 
         <div className="training-card">
           <div className="training-card-badge">

@@ -5,6 +5,7 @@ import { SessionWorkspace } from './pages/SessionWorkspace';
 import { ComparePage } from './pages/ComparePage';
 import { TrainingCardPage } from './pages/TrainingCardPage';
 import { UploadPage } from './pages/UploadPage';
+import { TimelinePage } from './pages/TimelinePage';
 
 export default function App() {
   return (
@@ -15,6 +16,7 @@ export default function App() {
       <Route path="/session/:sessionId" element={<SessionWorkspace />} />
       <Route path="/compare" element={<ComparePage />} />
       <Route path="/training-card" element={<TrainingCardPage />} />
+      <Route path="/timeline" element={<TimelinePage />} />
     </Routes>
   );
 }
