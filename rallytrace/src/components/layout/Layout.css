@@ -1,85 +1,222 @@
+/* ==========================================================================
+   Layout — 运动编辑风格全局导航
+   桌面（≥769px）：顶部 sticky 深色导航栏
+   移动（≤768px）：顶部紧凑栏（Logo + 标题）+ 底部 Tab Bar
+   ========================================================================== */
+
 .layout {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
 
+/* ==========================================================================
+   桌面端顶部导航栏（默认显示，≤768px 隐藏）
+   ========================================================================== */
 .layout-header {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: space-between;
-  padding: 0 var(--space-lg);
+  padding: 0 var(--page-padding-x);
   height: var(--header-height);
-  background: var(--color-accent);
-  border-bottom: var(--border-width) solid var(--color-border);
+  background: var(--color-text-primary);
+  border-bottom: var(--border-strong) solid var(--color-border-primary);
   position: sticky;
   top: 0;
-  z-index: 100;
+  z-index: var(--z-header);
+  padding-top: var(--safe-area-top);
 }
 
+/* Logo 区 */
 .layout-logo {
-  font-size: var(--font-size-xl);
-  font-weight: 900;
-  color: #fff;
   display: flex;
   align-items: center;
   gap: var(--space-sm);
+  padding: 0 var(--space-md);
+  font-family: var(--font-display);
+  font-size: var(--text-heading-md);
+  font-weight: var(--weight-black);
+  color: var(--color-text-inverse);
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: var(--tracking-tight);
+  border-right: var(--border-default) solid rgba(255, 255, 255, 0.12);
+  transition: background var(--motion-fast) var(--ease-out);
 }
 
-.layout-logo-icon {
-  width: 34px;
-  height: 34px;
-  background: #fff;
-  color: var(--color-accent);
+.layout-logo:hover {
+  background: rgba(204, 255, 0, 0.08);
+}
+
+.layout-logo-mark {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 18px;
-  border: var(--border-width) solid var(--color-border);
+  width: 30px;
+  height: 30px;
+  background: var(--color-brand);
+  color: var(--color-brand-fg);
+  border: var(--border-default) solid var(--color-brand-fg);
+  border-radius: var(--radius-xs);
 }
 
+.layout-logo-text {
+  font-size: var(--text-heading-md);
+}
+
+/* 导航链接 */
 .layout-nav {
   display: flex;
+  align-items: stretch;
   gap: 0;
 }
 
 .layout-nav a {
-  color: #fff;
-  font-size: var(--font-size-xs);
-  font-weight: 700;
+  display: flex;
+  align-items: center;
+  padding: var(--nav-item-padding);
+  font-family: var(--font-body);
+  font-size: var(--text-label-md);
+  font-weight: var(--weight-bold);
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  padding: 8px 14px;
-  border: 2px solid transparent;
-  transition: all var(--transition-fast);
+  letter-spacing: var(--tracking-wide);
+  color: rgba(255, 255, 255, 0.7);
+  border-left: var(--border-default) solid rgba(255, 255, 255, 0.08);
+  transition: all var(--motion-fast) var(--ease-out);
+  position: relative;
 }
 
 .layout-nav a:hover {
-  background: rgba(255,255,255,0.15);
-  border-color: #fff;
+  color: var(--color-text-inverse);
+  background: rgba(255, 255, 255, 0.06);
 }
 
+.layout-nav a.active {
+  color: var(--color-brand);
+  background: rgba(204, 255, 0, 0.06);
+}
+
+.layout-nav a.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--color-brand);
+}
+
+.layout-nav a:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: -3px;
+}
+
+/* ==========================================================================
+   移动端顶部紧凑栏（≤768px 显示）
+   ========================================================================== */
+.layout-mobile-header {
+  display: none;
+}
+
+/* ==========================================================================
+   主内容区
+   ========================================================================== */
 .layout-main {
   flex: 1;
-  max-width: var(--max-width);
+  max-width: var(--max-width-page);
   width: 100%;
   margin: 0 auto;
-  padding: var(--space-lg);
+  padding: var(--page-padding-y) var(--page-padding-x);
 }
 
-@media (max-width: 768px) {
-  .layout-header {
-    flex-direction: column;
-    height: auto;
+/* ==========================================================================
+   响应式 — 平板 769-1024px：nav link 字号缩小
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .layout-nav a {
     padding: var(--space-sm) var(--space-md);
-    gap: var(--space-sm);
+    font-size: var(--text-label-sm);
   }
-  .layout-nav a { padding: 6px 10px; font-size: 10px; }
+  .layout-logo {
+    padding: 0 var(--space-sm);
+  }
+}
+
+/* ==========================================================================
+   响应式 — 移动 ≤768px：隐藏桌面导航，显示顶部紧凑栏 + 底部 Tab Bar
+   ========================================================================== */
+@media (max-width: 768px) {
+  /* 隐藏桌面顶部导航 */
+  .layout-header {
+    display: none;
+  }
+
+  /* 显示移动端顶部紧凑栏 */
+  .layout-mobile-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--space-md);
+    padding-top: var(--safe-area-top);
+    height: calc(var(--mobile-header-height) + var(--safe-area-top));
+    background: var(--color-text-primary);
+    border-bottom: var(--border-strong) solid var(--color-border-primary);
+    position: sticky;
+    top: 0;
+    z-index: var(--z-header);
+    box-sizing: border-box;
+  }
+
+  .layout-mobile-logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    color: var(--color-text-inverse);
+    font-family: var(--font-display);
+    font-size: var(--text-body-md);
+    font-weight: var(--weight-black);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .layout-mobile-logo-mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    background: var(--color-brand);
+    color: var(--color-brand-fg);
+    border: var(--border-default) solid var(--color-brand-fg);
+    border-radius: var(--radius-xs);
+  }
+
+  .layout-mobile-logo-text {
+    font-size: var(--text-body-sm);
+  }
+
+  .layout-mobile-title {
+    font-family: var(--font-mono);
+    font-size: var(--text-label-md);
+    font-weight: var(--weight-black);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-wide);
+    color: var(--color-brand);
+  }
+
+  /* 主内容区底部留出底部 Tab Bar 高度，避免内容被遮挡 */
+  .layout-main {
+    padding-bottom: calc(var(--page-padding-y) + var(--mobile-bottom-nav-height));
+    padding-left: max(var(--mobile-page-padding-x), var(--safe-area-left));
+    padding-right: max(var(--mobile-page-padding-x), var(--safe-area-right));
+  }
 }
 
 @media (max-width: 390px) {
-  .layout-main { padding: var(--space-md); }
-  .layout-nav { flex-wrap: wrap; justify-content: center; }
+  .layout-mobile-logo-text {
+    font-size: var(--text-label-md);
+  }
+  .layout-mobile-title {
+    font-size: var(--text-label-sm);
+  }
 }

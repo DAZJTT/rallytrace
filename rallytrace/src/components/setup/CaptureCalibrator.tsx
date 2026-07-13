@@ -272,7 +272,7 @@ export function CaptureCalibrator({ onQualityChange }: CaptureCalibratorProps) {
       {quality && quality.warnings.length > 0 && active && (
         <div className="cc-warnings">
           {quality.warnings.map((w, i) => (
-            <div key={i} className="cc-warning-item">⚠️ {w}</div>
+            <div key={i} className="cc-warning-item">{w}</div>
           ))}
         </div>
       )}

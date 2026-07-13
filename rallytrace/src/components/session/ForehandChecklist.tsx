@@ -22,10 +22,10 @@ const BASELINE_TAG_CONFIG: Record<BaselineStatus, { label: string; className: st
 };
 
 const STATUS_CONFIG: Record<CheckpointStatus, { label: string; className: string; color: string }> = {
-  GOOD: { label: '良好', className: 'cp-status--good', color: '#059669' },
-  ATTENTION: { label: '注意', className: 'cp-status--attention', color: '#d97706' },
-  NEEDS_WORK: { label: '待改进', className: 'cp-status--needs-work', color: '#dc2626' },
-  INSUFFICIENT_DATA: { label: '数据不足', className: 'cp-status--insufficient', color: '#888' },
+  GOOD: { label: '良好', className: 'cp-status--good', color: 'var(--status-success)' },
+  ATTENTION: { label: '注意', className: 'cp-status--attention', color: 'var(--status-warning)' },
+  NEEDS_WORK: { label: '待改进', className: 'cp-status--needs-work', color: 'var(--status-danger)' },
+  INSUFFICIENT_DATA: { label: '数据不足', className: 'cp-status--insufficient', color: 'var(--status-neutral)' },
 };
 
 const CATEGORY_LABELS: Record<CheckpointCategory, string> = {
@@ -76,7 +76,7 @@ export function ForehandChecklist({ analysis, initialLevel = 'BEGINNER', baselin
     <div className="forehand-checklist">
       <h3 className="fc-title">
         正手技术要点
-        <span className="fc-stroke-id">#{analysis.strokeId.toUpperCase()}</span>
+        <span className="fc-stroke-id">击球分析</span>
       </h3>
 
       {/* 水平切换 */}
@@ -95,19 +95,19 @@ export function ForehandChecklist({ analysis, initialLevel = 'BEGINNER', baselin
       {/* 概览统计（始终基于全部 16 项） */}
       <div className="fc-summary">
         <div className="fc-summary-item">
-          <span className="fc-summary-value" style={{ color: '#059669' }}>{summary.good}</span>
+          <span className="fc-summary-value" style={{ color: 'var(--status-success)' }}>{summary.good}</span>
           <span className="fc-summary-label">良好</span>
         </div>
         <div className="fc-summary-item">
-          <span className="fc-summary-value" style={{ color: '#d97706' }}>{summary.attention}</span>
+          <span className="fc-summary-value" style={{ color: 'var(--status-warning)' }}>{summary.attention}</span>
           <span className="fc-summary-label">注意</span>
         </div>
         <div className="fc-summary-item">
-          <span className="fc-summary-value" style={{ color: '#dc2626' }}>{summary.needsWork}</span>
+          <span className="fc-summary-value" style={{ color: 'var(--status-danger)' }}>{summary.needsWork}</span>
           <span className="fc-summary-label">待改进</span>
         </div>
         <div className="fc-summary-item">
-          <span className="fc-summary-value" style={{ color: '#888' }}>{summary.insufficient}</span>
+          <span className="fc-summary-value" style={{ color: 'var(--status-neutral)' }}>{summary.insufficient}</span>
           <span className="fc-summary-label">数据不足</span>
         </div>
       </div>
@@ -156,7 +156,7 @@ export function ForehandChecklist({ analysis, initialLevel = 'BEGINNER', baselin
                               onClick={() => onJumpToCategory(cp.category)}
                               title="跳转到视频中对应阶段"
                             >
-                              ▶ 视频
+                              视频
                             </button>
                           )}
                         </div>
@@ -172,7 +172,7 @@ export function ForehandChecklist({ analysis, initialLevel = 'BEGINNER', baselin
                         </div>
                       )}
                       <div className="fc-item-tip">{cp.coachingTip}</div>
-                      <div className="fc-item-limit">⚠️ {cp.limitation}</div>
+                      <div className="fc-item-limit">{cp.limitation}</div>
                     </div>
                   );
                 })}
@@ -196,12 +196,12 @@ export function ForehandChecklist({ analysis, initialLevel = 'BEGINNER', baselin
       {/* 个人基线状态提示 */}
       {baseline && baseline.available && (
         <div className="fc-baseline-hint">
-          📊 个人基线已启用 · 基于 {baseline.sessionCount} 次训练 · {baseline.sessionCount >= 3 ? '基线稳定' : '训练满 3 次后基线更稳定'}
+          个人基线已启用 · 基于 {baseline.sessionCount} 次训练 · {baseline.sessionCount >= 3 ? '基线稳定' : '训练满 3 次后基线更稳定'}
         </div>
       )}
       {(!baseline || !baseline.available) && (
         <div className="fc-baseline-hint">
-          📊 当前显示通用参考范围 · 训练满 3 次后自动启用个人基线对比
+          当前显示通用参考范围 · 训练满 3 次后自动启用个人基线对比
         </div>
       )}
 

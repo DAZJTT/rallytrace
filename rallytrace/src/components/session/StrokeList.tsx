@@ -21,7 +21,7 @@ export function StrokeList({ strokes, selectedStrokeId, onSelect, onToggleStatus
         候选正手 <span className="stroke-list-count">{strokes.length}</span>
       </h3>
       <div className="stroke-list-items">
-        {strokes.map((stroke) => {
+        {strokes.map((stroke, index) => {
           const isSelected = stroke.id === selectedStrokeId;
           const statusConfig = STATUS_CONFIG[stroke.userStatus];
           return (
@@ -31,14 +31,14 @@ export function StrokeList({ strokes, selectedStrokeId, onSelect, onToggleStatus
               onClick={() => onSelect(stroke.id)}
             >
               <div className="stroke-item-header">
-                <span className="stroke-item-id">#{stroke.id.toUpperCase()}</span>
+                <span className="stroke-item-id">第{index + 1}拍</span>
                 <span className={`stroke-item-status ${statusConfig.className}`}>
                   {statusConfig.label}
                 </span>
               </div>
               <div className="stroke-item-info">
                 <span>
-                  峰值 {stroke.peakSec.toFixed(1)}s
+                  峰值 {stroke.peakSec.toFixed(1)}秒
                 </span>
                 <span>
                   置信 {stroke.detectionConfidence.toFixed(2)}
@@ -60,7 +60,7 @@ export function StrokeList({ strokes, selectedStrokeId, onSelect, onToggleStatus
                   </button>
                   <button
                     className={`brutal-btn small ${stroke.userStatus === 'EXCLUDED' ? 'primary' : ''}`}
-                    style={stroke.userStatus === 'EXCLUDED' ? { background: 'var(--color-danger)' } : {}}
+                    style={stroke.userStatus === 'EXCLUDED' ? { background: 'var(--status-danger)' } : {}}
                     onClick={(e) => { e.stopPropagation(); onToggleStatus(stroke.id, 'EXCLUDED'); }}
                   >
                     排除

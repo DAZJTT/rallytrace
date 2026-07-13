@@ -1,0 +1,37 @@
+/* ==========================================================================
+   MobileActionBar — 移动端底部 Sticky 操作栏
+   仅 ≤768px 显示，固定在底部 Tab Bar 上方
+   ========================================================================== */
+
+.mobile-action-bar {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .mobile-action-bar {
+    display: flex;
+    align-items: center;
+    justify-content: stretch;
+    gap: var(--space-sm);
+    position: fixed;
+    bottom: var(--mobile-bottom-nav-height);
+    left: 0;
+    right: 0;
+    padding: var(--space-sm) var(--mobile-page-padding-x);
+    padding-bottom: calc(var(--space-sm) + var(--safe-area-bottom));
+    background: var(--color-surface-primary);
+    border-top: var(--border-strong) solid var(--color-border-primary);
+    z-index: var(--z-sticky);
+    box-sizing: border-box;
+  }
+
+  .mobile-action-bar > * {
+    flex: 1;
+  }
+
+  .mobile-action-bar .brutal-btn {
+    min-height: var(--touch-target-comfort);
+    justify-content: center;
+    font-size: var(--text-label-md);
+  }
+}

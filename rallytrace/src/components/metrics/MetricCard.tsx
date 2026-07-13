@@ -60,7 +60,7 @@ export function MetricCard({ stroke }: MetricCardProps) {
           <span>{stroke.detectionConfidence.toFixed(2)}</span>
         </div>
         <div className="metric-card-disclaimer">
-          ⚠️ 本页面展示的是基于二维视频的代理指标，不是真实三维测量数据。
+          本页面展示的是基于二维视频的代理指标，不是真实三维测量数据。
         </div>
       </div>
     </div>

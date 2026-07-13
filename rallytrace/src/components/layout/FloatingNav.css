@@ -1,0 +1,107 @@
+/* ==========================================================================
+   FloatingNav — 悬浮上一步/下一步导航
+   固定在屏幕右下角，Neo-Brutalism 风格
+   ========================================================================== */
+
+.floating-nav {
+  position: fixed;
+  right: var(--space-lg);
+  bottom: var(--space-lg);
+  z-index: var(--z-sticky, 900);
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.floating-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-md);
+  border: var(--border-strong) solid var(--color-border-primary);
+  background: var(--color-surface-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-label-md);
+  font-weight: var(--weight-black);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  text-decoration: none;
+  border-radius: var(--radius-xs);
+  box-shadow: var(--shadow-offset-sm);
+  transition: transform var(--motion-fast) var(--ease-out),
+              box-shadow var(--motion-fast) var(--ease-out),
+              background var(--motion-fast) var(--ease-out);
+}
+
+.floating-nav-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-offset-md);
+}
+
+.floating-nav-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: var(--shadow-pressed);
+}
+
+.floating-nav-btn.primary {
+  background: var(--color-brand);
+  color: var(--color-brand-fg);
+}
+
+.floating-nav-btn.primary:hover {
+  background: var(--color-brand);
+}
+
+.floating-nav-arrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-label-lg);
+  font-weight: var(--weight-black);
+  line-height: 1;
+}
+
+.floating-nav-text {
+  white-space: nowrap;
+}
+
+/* 响应式：移动端上移到底部 Tab Bar 上方，避免遮挡 */
+@media (max-width: 768px) {
+  .floating-nav {
+    right: var(--space-md);
+    bottom: calc(var(--mobile-bottom-nav-height) + var(--space-sm));
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .floating-nav-btn {
+    min-height: var(--touch-target-min);
+    padding: var(--space-sm) var(--space-md);
+    font-size: var(--text-label-md);
+  }
+}
+
+@media (max-width: 390px) {
+  .floating-nav {
+    right: var(--space-sm);
+    gap: var(--space-2xs);
+  }
+
+  .floating-nav-btn {
+    padding: var(--space-2xs) var(--space-sm);
+    font-size: var(--text-label-sm);
+  }
+
+  .floating-nav-arrow {
+    font-size: var(--text-label-md);
+  }
+}
+
+/* 尊重 prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .floating-nav-btn {
+    transition: none;
+  }
+  .floating-nav-btn:hover {
+    transform: none;
+  }
+}

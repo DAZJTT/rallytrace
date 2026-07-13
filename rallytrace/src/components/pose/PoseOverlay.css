@@ -1,0 +1,214 @@
+/* ==========================================================================
+   PoseOverlay — Athletic Neo-Brutalism
+   骨架叠加对比图：基线灰色 / 复测荧光 / 差异珊瑚红
+   ========================================================================== */
+
+.pose-overlay {
+  border: var(--border-strong) solid var(--color-border-primary);
+  background: var(--color-surface-primary);
+  box-shadow: var(--shadow-offset-md);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+/* 标题栏：白底深色文字 + 底部粗边框，font-display */
+.pose-overlay-header {
+  font-family: var(--font-display);
+  font-size: var(--text-heading-md);
+  font-weight: var(--weight-black);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: var(--border-strong) solid var(--color-border-primary);
+  background: var(--color-surface-primary);
+  color: var(--color-text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.pose-overlay-legend {
+  display: flex;
+  gap: var(--space-md);
+  font-family: var(--font-mono);
+  font-size: var(--text-label-sm);
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+}
+
+.pose-overlay-legend-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  color: var(--color-text-secondary);
+}
+
+.pose-overlay-dot {
+  width: var(--space-sm);
+  height: var(--space-sm);
+  display: inline-block;
+  border: var(--border-thin) solid var(--color-border-primary);
+  border-radius: var(--radius-xs);
+}
+
+/* 基线骨架灰色 */
+.pose-overlay-dot.baseline {
+  background: var(--color-text-tertiary);
+}
+
+/* 复测骨架荧光 */
+.pose-overlay-dot.current {
+  background: var(--color-brand);
+}
+
+.pose-overlay-empty {
+  padding: var(--space-xl);
+  text-align: center;
+  color: var(--color-text-tertiary);
+  font-size: var(--text-body-sm);
+}
+
+.pose-overlay-canvas {
+  position: relative;
+  background: var(--color-surface-secondary);
+  border-bottom: var(--border-strong) solid var(--color-border-primary);
+}
+
+.pose-overlay-svg {
+  width: 100%;
+  display: block;
+  aspect-ratio: 1 / 1;
+}
+
+.pose-overlay-disclaimer {
+  position: absolute;
+  bottom: var(--space-sm);
+  right: var(--space-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-label-sm);
+  font-weight: var(--weight-bold);
+  color: var(--color-text-secondary);
+  background: var(--color-surface-primary);
+  padding: var(--space-3xs) var(--space-xs);
+  border: var(--border-thin) solid var(--color-border-primary);
+  border-radius: var(--radius-xs);
+}
+
+.pose-overlay-diffs {
+  padding: var(--space-md);
+}
+
+.pose-overlay-diffs-title {
+  font-family: var(--font-display);
+  font-size: var(--text-label-sm);
+  font-weight: var(--weight-black);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-sm);
+}
+
+.pose-overlay-diffs-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+/* 差异关节标注用 --color-coral 珊瑚红 */
+.pose-overlay-diff-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xs) var(--space-sm);
+  border: var(--border-default) solid var(--color-border-primary);
+  border-left: var(--border-emphasis) solid var(--color-coral);
+  background: var(--color-surface-primary);
+  font-size: var(--text-body-sm);
+  font-weight: var(--weight-bold);
+  border-radius: var(--radius-xs);
+  transition: transform var(--motion-fast) var(--ease-out),
+              box-shadow var(--motion-fast) var(--ease-out);
+}
+
+.pose-overlay-diff-item:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-offset-xs);
+}
+
+.pose-overlay-diff-item:active {
+  transform: translate(0, 0);
+  box-shadow: var(--shadow-pressed);
+}
+
+.pose-overlay-diff-rank {
+  font-family: var(--font-mono);
+  font-size: var(--text-label-sm);
+  font-weight: var(--weight-black);
+  color: var(--color-text-tertiary);
+  min-width: 24px;
+}
+
+.pose-overlay-diff-name {
+  font-family: var(--font-display);
+  font-size: var(--text-body-sm);
+  font-weight: var(--weight-black);
+  color: var(--color-text-primary);
+  min-width: 60px;
+}
+
+.pose-overlay-diff-value {
+  font-family: var(--font-mono);
+  font-size: var(--text-label-sm);
+  font-weight: var(--weight-black);
+  color: var(--color-coral);
+  font-variant-numeric: tabular-nums;
+  margin-left: auto;
+}
+
+.pose-overlay-diff-bar {
+  flex: 1;
+  height: var(--space-xs);
+  background: var(--color-surface-inset);
+  border: var(--border-thin) solid var(--color-border-primary);
+  min-width: 80px;
+  max-width: 120px;
+  border-radius: var(--radius-xs);
+}
+
+.pose-overlay-diff-bar-fill {
+  height: 100%;
+  background: var(--color-coral);
+  transition: width var(--motion-default) var(--ease-out);
+}
+
+/* 响应式：平板 */
+@media (max-width: 768px) {
+  .pose-overlay-diff-item {
+    flex-wrap: wrap;
+  }
+  .pose-overlay-diff-bar {
+    width: 100%;
+    max-width: none;
+  }
+  .pose-overlay-header {
+    font-size: var(--text-body-md);
+  }
+}
+
+/* 响应式：手机 */
+@media (max-width: 390px) {
+  .pose-overlay-legend {
+    gap: var(--space-sm);
+  }
+  .pose-overlay-diffs {
+    padding: var(--space-sm);
+  }
+}
+
+/* 响应式：超窄屏—差异条缩小 */
+@media (max-width: 360px) {
+  .pose-overlay-diff-bar { min-width: 60px; }
+}

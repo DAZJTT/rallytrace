@@ -1,67 +1,199 @@
+/* ==========================================================================
+   PoseReplay — 视频姿态重放（运动新粗野主义）
+   深色视频工作区 × 荧光骨架 × 记分牌时间线
+   ========================================================================== */
+
 .pose-replay {
-  border: var(--border-width) solid var(--color-border);
-  background: var(--color-bg-card);
-  box-shadow: var(--shadow-md);
+  border: var(--border-strong) solid var(--color-border-primary);
+  background: var(--color-surface-primary);
+  box-shadow: var(--shadow-offset-md);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
 }
 
+/* 标题栏 */
 .pose-replay-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--space-md);
-  border-bottom: var(--border-width) solid var(--color-border);
-  background: var(--color-text);
-  color: #fff;
-  font-size: var(--font-size-sm);
-  font-weight: 900;
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: var(--border-strong) solid var(--color-border-primary);
+  background: var(--color-surface-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-display);
+  font-size: var(--text-body-sm);
+  font-weight: var(--weight-black);
   text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
 }
 
+/* 阶段标签 */
 .pose-replay-stage {
-  font-size: var(--font-size-xs);
-  font-weight: 700;
-  padding: 2px 8px;
-  background: rgba(255,255,255,0.1);
-  border: 2px solid rgba(255,255,255,0.2);
+  font-family: var(--font-mono);
+  font-size: var(--text-label-md);
+  font-weight: var(--weight-bold);
+  padding: var(--space-3xs) var(--space-sm);
+  background: var(--color-brand-soft);
+  color: var(--color-text-primary);
+  border: var(--border-default) solid var(--color-border-primary);
+  border-radius: var(--radius-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
 }
 
+/* 画布区：深色背景 */
 .pose-replay-canvas {
   position: relative;
-  padding: var(--space-md);
-  background: #f5f0e8;
+  background: var(--video-bg);
+  border-bottom: var(--border-strong) solid var(--color-border-primary);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+/* 视频叠加模式：aspect-ratio 由内联 style 动态设置（跟随视频实际宽高比） */
+.pose-replay-canvas.has-video {
+  padding: 0;
+}
+
+.pose-replay-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  background: var(--video-bg);
+  z-index: 1;
+}
+
+/* 纯骨架模式的内边距 */
+.pose-replay-canvas:not(.has-video) {
+  padding: var(--space-lg);
 }
 
 .pose-replay-svg {
   width: 100%;
-  height: 280px;
+  height: 100%;
   display: block;
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
 }
 
+/* 视频模式下 SVG 绝对定位，叠加在视频上方 */
+.pose-replay-canvas.has-video .pose-replay-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* 纯骨架模式固定高度 */
+.pose-replay-canvas:not(.has-video) .pose-replay-svg {
+  height: 280px;
+}
+
+/* 声明水印 */
 .pose-replay-disclaimer {
   position: absolute;
-  bottom: 24px;
+  bottom: var(--space-md);
   left: 50%;
   transform: translateX(-50%);
-  font-size: 10px;
-  color: var(--color-text-muted);
-  background: rgba(255,255,255,0.8);
-  padding: 2px 8px;
-  border: 2px solid var(--color-border);
-  font-weight: 700;
+  font-family: var(--font-mono);
+  font-size: var(--text-label-sm);
+  color: var(--video-text-muted);
+  background: var(--video-surface);
+  padding: var(--space-3xs) var(--space-sm);
+  border: var(--border-default) solid var(--video-border);
+  border-radius: var(--radius-xs);
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  z-index: 3;
 }
 
+/* 播放控制栏 */
+.pose-replay-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-sm) var(--space-lg);
+  background: var(--color-surface-primary);
+  border-bottom: var(--border-default) solid var(--color-border-primary);
+}
+
+.pose-replay-buttons {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* 控制按钮 */
+.pose-replay-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: var(--border-default) solid var(--color-border-primary);
+  background: var(--color-surface-primary);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  border-radius: var(--radius-xs);
+  box-shadow: var(--shadow-offset-xs);
+  transition: transform var(--motion-fast) var(--ease-out),
+              box-shadow var(--motion-fast) var(--ease-out),
+              background var(--motion-fast) var(--ease-out);
+}
+
+.pose-replay-btn.step {
+  width: 32px;
+  height: 32px;
+}
+
+.pose-replay-btn.play {
+  width: 40px;
+  height: 40px;
+  background: var(--color-brand);
+  color: var(--color-text-primary);
+}
+
+.pose-replay-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-offset-sm);
+}
+
+.pose-replay-btn:active:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: var(--shadow-pressed);
+}
+
+.pose-replay-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* 帧信息 */
+.pose-replay-frame-info {
+  font-family: var(--font-mono);
+  font-size: var(--text-label-md);
+  font-weight: var(--weight-bold);
+  color: var(--color-text-secondary);
+}
+
+/* 时间线区 */
 .pose-replay-timeline {
-  padding: var(--space-md);
-  border-top: var(--border-width) solid var(--color-border);
+  padding: var(--space-md) var(--space-lg);
+  background: var(--color-surface-primary);
 }
 
+/* 滑块轨道 */
 .pose-replay-slider {
   width: 100%;
-  height: 8px;
+  height: var(--space-md);
   -webkit-appearance: none;
   appearance: none;
-  background: var(--color-bg);
-  border: 2px solid var(--color-border);
+  background: var(--color-surface-inset);
+  border: var(--border-default) solid var(--color-border-primary);
+  border-radius: var(--radius-xs);
   outline: none;
   cursor: pointer;
 }
@@ -71,65 +203,221 @@
   appearance: none;
   width: 20px;
   height: 20px;
-  background: var(--color-accent);
-  border: var(--border-width) solid var(--color-border);
+  background: var(--color-brand);
+  border: var(--border-default) solid var(--color-border-primary);
+  border-radius: var(--radius-xs);
   cursor: pointer;
-  box-shadow: 2px 2px 0 0 var(--color-border);
+  box-shadow: var(--shadow-offset-xs);
+  transition: transform var(--motion-fast) var(--ease-out),
+              box-shadow var(--motion-fast) var(--ease-out);
+}
+
+.pose-replay-slider::-webkit-slider-thumb:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-offset-sm);
+}
+
+.pose-replay-slider::-webkit-slider-thumb:active {
+  transform: translate(1px, 1px);
+  box-shadow: var(--shadow-pressed);
 }
 
 .pose-replay-slider::-moz-range-thumb {
   width: 20px;
   height: 20px;
-  background: var(--color-accent);
-  border: var(--border-width) solid var(--color-border);
+  background: var(--color-brand);
+  border: var(--border-default) solid var(--color-border-primary);
+  border-radius: var(--radius-xs);
   cursor: pointer;
-  box-shadow: 2px 2px 0 0 var(--color-border);
+  box-shadow: var(--shadow-offset-xs);
 }
 
+/* 时间线刻度标签 */
 .pose-replay-labels {
   display: flex;
   justify-content: space-between;
   margin-top: var(--space-sm);
-  font-size: 10px;
-  font-weight: 700;
-  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-label-sm);
+  font-weight: var(--weight-bold);
+  color: var(--color-text-secondary);
   text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
 }
 
+/* 峰值标记 */
 .pose-replay-peak {
-  color: var(--color-danger);
-  font-weight: 900;
+  color: var(--status-danger);
+  font-weight: var(--weight-black);
 }
 
+/* 帧点序列 */
 .pose-replay-dots {
   display: flex;
   justify-content: space-between;
-  margin-top: 6px;
-  padding: 0 4px;
+  margin-top: var(--space-xs);
+  padding: 0 var(--space-2xs);
 }
 
 .pose-replay-dot {
   width: 10px;
   height: 10px;
-  background: var(--color-bg);
-  border: 2px solid var(--color-border);
+  background: var(--color-surface-inset);
+  border: var(--border-default) solid var(--color-border-primary);
+  border-radius: var(--radius-xs);
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: transform var(--motion-fast) var(--ease-out),
+              background var(--motion-fast) var(--ease-out),
+              box-shadow var(--motion-fast) var(--ease-out);
+}
+
+.pose-replay-dot:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-offset-xs);
 }
 
 .pose-replay-dot.active {
-  background: var(--color-accent);
+  background: var(--color-brand);
   transform: scale(1.3);
+  box-shadow: var(--shadow-offset-xs);
 }
 
 .pose-replay-dot.peak {
-  border-color: var(--color-danger);
+  border-color: var(--status-danger);
 }
 
 .pose-replay-dot.peak.active {
-  background: var(--color-danger);
+  background: var(--status-danger);
+  box-shadow: var(--shadow-offset-xs);
+}
+
+/* 响应式 — 768px：触控目标扩大 */
+@media (max-width: 768px) {
+  .pose-replay-controls {
+    padding: var(--space-sm) var(--space-md);
+  }
+  .pose-replay-timeline {
+    padding: var(--space-md);
+  }
+  .pose-replay-header {
+    padding: var(--space-sm) var(--space-md);
+  }
+  /* 控制按钮触控目标 ≥36px（step）/ ≥44px（play） */
+  .pose-replay-btn.step {
+    width: 36px;
+    height: 36px;
+  }
+  .pose-replay-btn.play {
+    width: 44px;
+    height: 44px;
+  }
+  /* 帧点 14px + ::before 扩大触控区到 44px */
+  .pose-replay-dot {
+    width: 14px;
+    height: 14px;
+    position: relative;
+  }
+  .pose-replay-dot::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: var(--touch-target-min);
+    height: var(--touch-target-min);
+    z-index: -1;
+  }
+  /* slider thumb 扩大到 24px */
+  .pose-replay-slider {
+    height: var(--space-lg);
+  }
+  .pose-replay-slider::-webkit-slider-thumb {
+    width: 24px;
+    height: 24px;
+  }
+  .pose-replay-slider::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+/* 全屏切换按钮（仅移动端显示） */
+.pose-replay-fullscreen-btn {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .pose-replay-fullscreen-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--touch-target-min);
+    height: var(--touch-target-min);
+    border: var(--border-default) solid var(--color-border-primary);
+    background: var(--color-surface-primary);
+    color: var(--color-text-primary);
+    border-radius: var(--radius-xs);
+    cursor: pointer;
+    font-size: var(--text-heading-md);
+    font-weight: var(--weight-black);
+    box-shadow: var(--shadow-offset-xs);
+    margin-left: auto;
+  }
 }
 
 @media (max-width: 390px) {
-  .pose-replay-svg { height: 200px; }
+  .pose-replay-canvas:not(.has-video) .pose-replay-svg { height: 200px; }
+  .pose-replay-canvas:not(.has-video) { padding: var(--space-md); }
+  .pose-replay-timeline { padding: var(--space-md); }
+  .pose-replay-header { padding: var(--space-sm) var(--space-md); }
+  .pose-replay-frame-info { font-size: var(--text-label-sm); }
+  .pose-replay-labels { font-size: var(--text-caption); }
+}
+
+/* 横屏全屏模式（§8.1）— 通过 .pose-replay-fullscreen 类触发 */
+.pose-replay-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  background: var(--video-bg);
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.pose-replay-fullscreen .pose-replay-canvas {
+  flex: 1;
+  border: none;
+  aspect-ratio: auto;
+}
+
+.pose-replay-fullscreen .pose-replay-header,
+.pose-replay-fullscreen .pose-replay-controls,
+.pose-replay-fullscreen .pose-replay-timeline {
+  position: relative;
+  z-index: 2;
+  background: var(--video-overlay);
+  color: var(--video-text);
+}
+
+.pose-replay-fullscreen .pose-replay-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pose-replay-fullscreen-exit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-target-min);
+  height: var(--touch-target-min);
+  border: var(--border-default) solid var(--color-brand-fg);
+  background: var(--color-brand);
+  color: var(--color-brand-fg);
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: var(--text-heading-md);
+  font-weight: var(--weight-black);
 }

@@ -10,7 +10,7 @@
       "title": "第 1 周基线",
       "date": "2026-06-10",
       "captureMode": "REAR_OBLIQUE_45",
-      "videoUrl": "/demo/tennis-baseline.mp4",
+      "videoUrl": "/sample/正式测试视频.mp4",
       "quality": {
         "fps": 30,
         "width": 1280,
@@ -232,7 +232,7 @@
       "title": "第 4 周复测",
       "date": "2026-07-08",
       "captureMode": "REAR_OBLIQUE_45",
-      "videoUrl": "/demo/tennis-current.mp4",
+      "videoUrl": "/sample/正式测试视频.mp4",
       "quality": {
         "fps": 30,
         "width": 1280,

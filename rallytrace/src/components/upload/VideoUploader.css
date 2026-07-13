@@ -1,41 +1,62 @@
+/* ==========================================================================
+   VideoUploader — Athletic Neo-Brutalism
+   视频上传组件：拖拽区 / 文件信息 / 角度选择 / 处理进度
+   ========================================================================== */
+
 .video-uploader {
   display: flex;
   flex-direction: column;
-  gap: var(--space-lg);
+  gap: var(--space-xl);
 }
 
-/* 拖拽上传区 */
+/* --------------------------------------------------------------------------
+   拖拽上传区 — 虚线边框，drag-over 用品牌荧光强调
+   -------------------------------------------------------------------------- */
 .uploader-dropzone {
-  border: var(--border-width) dashed var(--color-border);
-  background: var(--color-bg-card);
-  padding: var(--space-2xl) var(--space-lg);
+  position: relative;
+  border: var(--border-strong) dashed var(--color-border-primary);
+  background: var(--color-surface-primary);
+  padding: var(--space-2xl) var(--space-xl);
   text-align: center;
   cursor: pointer;
-  transition: all var(--transition-normal);
   min-height: 200px;
   display: flex;
   align-items: center;
   justify-content: center;
+  border-radius: var(--radius-sm);
+  transition: transform var(--motion-default) var(--ease-out),
+              box-shadow var(--motion-default) var(--ease-out),
+              border-color var(--motion-default) var(--ease-out),
+              background var(--motion-default) var(--ease-out);
+  box-shadow: var(--shadow-offset-sm);
 }
 
 .uploader-dropzone:hover {
-  background: var(--color-bg-hover);
-  border-color: var(--color-accent);
+  background: var(--color-surface-secondary);
+  border-color: var(--color-brand);
+  border-style: dashed;
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-offset-md);
 }
 
 .uploader-dropzone.dragging {
-  background: rgba(255, 107, 53, 0.08);
-  border-color: var(--color-accent);
+  background: var(--color-brand-soft);
+  border-color: var(--color-brand);
   border-style: solid;
-  transform: scale(0.99);
+  border-width: var(--border-emphasis);
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-offset-lg);
 }
 
 .uploader-dropzone.has-file {
   border-style: solid;
-  box-shadow: var(--shadow-md);
+  border-color: var(--color-border-primary);
+  box-shadow: var(--shadow-offset-md);
 }
 
-/* 占位内容 */
+/* --------------------------------------------------------------------------
+   占位内容
+   -------------------------------------------------------------------------- */
 .uploader-placeholder {
   display: flex;
   flex-direction: column;
@@ -44,21 +65,29 @@
 }
 
 .uploader-placeholder-icon {
-  font-size: 40px;
+  line-height: 1;
 }
 
 .uploader-placeholder-text {
-  font-size: var(--font-size-lg);
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: var(--text-heading-sm);
+  font-weight: var(--weight-black);
   text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-text-primary);
 }
 
 .uploader-placeholder-hint {
-  font-size: var(--font-size-xs);
-  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-label-sm);
+  font-weight: var(--weight-regular);
+  color: var(--color-text-tertiary);
+  letter-spacing: var(--tracking-wide);
 }
 
-/* 已选文件信息 */
+/* --------------------------------------------------------------------------
+   已选文件信息
+   -------------------------------------------------------------------------- */
 .uploader-file-info {
   display: flex;
   flex-direction: column;
@@ -67,21 +96,27 @@
 }
 
 .uploader-file-icon {
-  font-size: 32px;
+  line-height: 1;
 }
 
 .uploader-file-name {
-  font-size: var(--font-size-base);
-  font-weight: 700;
+  font-family: var(--font-mono);
+  font-size: var(--text-body-md);
+  font-weight: var(--weight-bold);
+  color: var(--color-text-primary);
   word-break: break-all;
 }
 
 .uploader-file-size {
-  font-size: var(--font-size-xs);
-  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-label-sm);
+  font-weight: var(--weight-regular);
+  color: var(--color-text-secondary);
 }
 
-/* 拍摄角度选择 */
+/* --------------------------------------------------------------------------
+   拍摄角度选择
+   -------------------------------------------------------------------------- */
 .uploader-mode-section {
   display: flex;
   flex-direction: column;
@@ -89,10 +124,12 @@
 }
 
 .uploader-label {
-  font-size: var(--font-size-sm);
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: var(--text-label-lg);
+  font-weight: var(--weight-black);
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: var(--tracking-wider);
+  color: var(--color-text-primary);
 }
 
 .uploader-mode-options {
@@ -102,97 +139,148 @@
 
 .uploader-mode-btn {
   flex: 1;
-  padding: 12px 16px;
-  font-size: var(--font-size-sm);
-  font-weight: 700;
-  font-family: var(--font-family);
+  padding: var(--space-md) var(--space-lg);
+  font-family: var(--font-display);
+  font-size: var(--text-label-lg);
+  font-weight: var(--weight-black);
   text-transform: uppercase;
-  border: var(--border-width) solid var(--color-border);
-  background: var(--color-bg-card);
-  color: var(--color-text);
+  letter-spacing: var(--tracking-wide);
+  border: var(--border-strong) solid var(--color-border-primary);
+  background: var(--color-surface-primary);
+  color: var(--color-text-primary);
   cursor: pointer;
-  transition: all var(--transition-fast);
-  box-shadow: var(--shadow-sm);
+  border-radius: var(--radius-xs);
+  box-shadow: var(--shadow-offset-sm);
+  transition: transform var(--motion-fast) var(--ease-out),
+              box-shadow var(--motion-fast) var(--ease-out),
+              background var(--motion-fast) var(--ease-out),
+              color var(--motion-fast) var(--ease-out);
 }
 
 .uploader-mode-btn:hover:not(:disabled) {
-  transform: translate(2px, 2px);
-  box-shadow: none;
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-offset-md);
+}
+
+.uploader-mode-btn:active:not(:disabled) {
+  transform: translate(0, 0);
+  box-shadow: var(--shadow-pressed);
 }
 
 .uploader-mode-btn.active {
-  background: var(--color-accent);
-  color: #fff;
+  background: var(--color-brand);
+  color: var(--color-brand-fg);
+  border-color: var(--color-border-primary);
+  box-shadow: var(--shadow-offset-md);
+}
+
+.uploader-mode-btn.active:hover:not(:disabled) {
+  background: var(--color-brand-hover);
+}
+
+.uploader-mode-btn.active:active:not(:disabled) {
+  background: var(--color-brand-active);
 }
 
 .uploader-mode-btn:disabled {
-  opacity: 0.5;
+  opacity: var(--disabled-opacity);
   cursor: not-allowed;
+  border-color: var(--disabled-border);
+  box-shadow: var(--shadow-offset-xs);
+  transform: none;
 }
 
-/* 处理进度 */
+/* --------------------------------------------------------------------------
+   处理进度
+   -------------------------------------------------------------------------- */
 .uploader-progress {
-  background: var(--color-bg-card);
-  border: var(--border-width) solid var(--color-border);
-  padding: var(--space-md);
-  box-shadow: var(--shadow-sm);
+  background: var(--color-surface-primary);
+  border: var(--border-strong) solid var(--color-border-primary);
+  padding: var(--space-lg);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-offset-md);
 }
 
 .uploader-progress-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
 }
 
 .uploader-progress-stage {
-  font-size: var(--font-size-sm);
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: var(--text-label-lg);
+  font-weight: var(--weight-black);
   text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-text-primary);
 }
 
 .uploader-progress-value {
-  font-size: var(--font-size-sm);
-  font-weight: 700;
-  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: var(--text-heading-sm);
+  font-weight: var(--weight-black);
+  color: var(--color-cobalt);
+  font-variant-numeric: tabular-nums;
 }
 
 .uploader-progress-bar {
   height: 12px;
-  background: var(--color-bg);
-  border: 2px solid var(--color-border);
+  background: var(--color-surface-inset);
+  border: var(--border-default) solid var(--color-border-primary);
+  border-radius: var(--radius-xs);
   overflow: hidden;
 }
 
 .uploader-progress-fill {
   height: 100%;
-  background: var(--color-accent);
-  transition: width 0.2s ease;
+  background: var(--color-brand);
+  border-right: var(--border-thin) solid var(--color-border-primary);
+  transition: width var(--motion-default) var(--ease-out);
 }
 
-/* 错误提示 */
+/* --------------------------------------------------------------------------
+   错误提示
+   -------------------------------------------------------------------------- */
 .uploader-error {
-  background: rgba(220, 38, 38, 0.08);
-  border: var(--border-width) solid var(--color-danger);
-  padding: var(--space-md);
-  font-size: var(--font-size-sm);
-  font-weight: 700;
-  color: var(--color-danger);
+  background: var(--status-danger-bg);
+  border: var(--border-strong) solid var(--status-danger-border);
+  padding: var(--space-md) var(--space-lg);
+  font-family: var(--font-mono);
+  font-size: var(--text-body-sm);
+  font-weight: var(--weight-bold);
+  color: var(--status-danger-fg);
+  border-radius: var(--radius-xs);
+  box-shadow: var(--shadow-offset-xs);
 }
 
-/* 处理按钮 */
+/* --------------------------------------------------------------------------
+   处理按钮 — 复用 brutal-btn，仅覆盖宽度
+   -------------------------------------------------------------------------- */
 .uploader-process-btn {
   width: 100%;
   justify-content: center;
-  padding: 16px;
-  font-size: var(--font-size-base);
+  padding: var(--space-lg);
+  font-size: var(--text-heading-md);
 }
 
 .uploader-process-btn:disabled {
-  opacity: 0.5;
+  opacity: var(--disabled-opacity);
   cursor: not-allowed;
   transform: none;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-offset-xs);
+  border-color: var(--disabled-border);
+}
+
+/* ==========================================================================
+   响应式
+   ========================================================================== */
+@media (max-width: 768px) {
+  .uploader-dropzone {
+    padding: var(--space-xl) var(--space-lg);
+    min-height: 180px;
+  }
 }
 
 @media (max-width: 390px) {
@@ -202,5 +290,8 @@
   .uploader-dropzone {
     padding: var(--space-lg);
     min-height: 160px;
+  }
+  .uploader-placeholder-text {
+    font-size: var(--text-label-lg);
   }
 }

@@ -44,6 +44,8 @@ export interface StrokeRep {
   detectionConfidence: number;
   userStatus: StrokeStatus;
   metrics: MetricSet;
+  /** 6 个阶段对应的帧索引（来自 DetectedStroke.stageFrames），用于精确切片分析 */
+  stageFrameIndices?: Partial<Record<StageType, number>>;
 }
 
 /** 训练 Session */

@@ -1,19 +1,26 @@
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useState, useCallback, useEffect, useMemo } from 'react';
 import { Layout } from '../components/layout/Layout';
+import { FloatingNav } from '../components/layout/FloatingNav';
+import { MobileActionBar } from '../components/layout/MobileActionBar';
 import { StrokeList } from '../components/session/StrokeList';
 import { MetricCard } from '../components/metrics/MetricCard';
+import { SkillRadar } from '../components/metrics/SkillRadar';
 import { PoseReplay } from '../components/pose/PoseReplay';
 import { ForehandChecklist } from '../components/session/ForehandChecklist';
 import { TrendChart, type TrendMetricConfig } from '../components/metrics/TrendChart';
+import { ConsistencyHeatmap } from '../components/metrics/ConsistencyHeatmap';
 import { useSessionStore } from '../hooks/useSessionStore';
 import { usePoseReplay } from '../hooks/usePoseReplay';
 import { useForehandAnalysis } from '../hooks/useForehandAnalysis';
 import { loadSeedData } from '../data/loader';
 import { loadUploadedSession, loadUploadedFrames } from './UploadPage';
+import { getStoredVideoUrl } from '../services/videoStore';
+import { getSampleProcessResult, type SampleProcessResult } from '../services/samplePoseCache';
 import { explainForehandAnalysis, type ExplanationResponse } from '../services/aiExplanation';
 import { buildPersonalBaseline, type PersonalBaseline } from '../services/personalBaseline';
 import { analyzeForehand } from '../services/forehandAnalysis';
+import { loadTrainingFocus, clearTrainingFocus, type SavedTrainingFocus } from '../services/trainingFocusStore';
 import { isAIAvailable } from '../config/ai';
 import type { StrokeStatus, TrainingSession, PoseFrame, ForehandCheckpoint } from '../data/types';
 import poseTemplate from '../data/seed/pose_replay_template.json';
@@ -63,10 +70,43 @@ export function SessionWorkspace() {
     return undefined;
   }, [sessionId]);
 
-  const data = loadSeedData();
-  const sessions = uploadedSession
-    ? [uploadedSession as TrainingSession, ...data.sessions]
-    : data.sessions;
+  // 示例球员视频预提取：首次访问时从正式测试视频完整处理，结果缓存
+  // 上传视频走 uploadedFrames；示例球员走 sampleResult（含 frames+strokes+metrics+quality）
+  const isSampleSession = sessionId !== 'uploaded';
+  const [sampleResult, setSampleResult] = useState<SampleProcessResult | null>(null);
+  const [sampleLoading, setSampleLoading] = useState(false);
+  const [sampleError, setSampleError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!isSampleSession) return;
+    if (sampleResult) return;
+    // 测试环境跳过（避免触发真实 MediaPipe 加载）
+    if (import.meta.env.MODE === 'test') return;
+    setSampleLoading(true);
+    setSampleError(null);
+    getSampleProcessResult()
+      .then((result) => setSampleResult(result))
+      .catch((e) => setSampleError(e instanceof Error ? e.message : '视频处理失败'))
+      .finally(() => setSampleLoading(false));
+  }, [isSampleSession, sampleResult]);
+
+  // 视频URL：上传视频用内存 Object URL，示例球员用 seed 中的 videoUrl
+  // 注意：activeSessionData 在下方定义，这里先用 uploadedVideoUrl 占位，
+  // 实际 seed videoUrl 在 render 时通过 activeSessionData.videoUrl 传入
+  const uploadedVideoUrl = useMemo(() => {
+    if (sessionId === 'uploaded') {
+      return getStoredVideoUrl();
+    }
+    return null;
+  }, [sessionId]);
+
+  // 缓存 seed data，避免每次渲染都重新 parse 导致引用变化
+  // （loadSeedData 每次返回新对象，会触发 useSessionStore 的 useEffect 无限更新）
+  const data = useMemo(() => loadSeedData(), []);
+  const sessions = useMemo(
+    () => (uploadedSession ? [uploadedSession as TrainingSession, ...data.sessions] : data.sessions),
+    [data, uploadedSession]
+  );
 
   const [activeSessionId, setActiveSessionId] = useState(sessionId ?? sessions[0].id);
 
@@ -79,6 +119,23 @@ export function SessionWorkspace() {
 
   const activeSessionData = sessions.find((s) => s.id === activeSessionId) ?? sessions[0];
 
+  // 示例球员：用真实视频提取的 strokes/quality 覆盖 seed data
+  // 这样击球数、指标、质量评估都基于真实视频
+  const effectiveSessionData: TrainingSession | null = useMemo(() => {
+    if (!activeSessionData) return null;
+    if (isSampleSession && sampleResult) {
+      return {
+        ...activeSessionData,
+        strokes: sampleResult.strokes,
+        quality: sampleResult.quality,
+      };
+    }
+    return activeSessionData;
+  }, [activeSessionData, isSampleSession, sampleResult]);
+
+  // 视频URL：上传视频用内存 Object URL，示例球员用 seed 中的 videoUrl
+  const videoUrlForReplay = uploadedVideoUrl ?? activeSessionData?.videoUrl ?? null;
+
   const {
     strokes,
     validCount,
@@ -88,14 +145,18 @@ export function SessionWorkspace() {
     selectedStrokeId,
     setStrokeStatus,
     selectStroke,
-  } = useSessionStore(activeSessionData);
+  } = useSessionStore(effectiveSessionData ?? activeSessionData);
 
-  const pose = usePoseReplay(uploadedFrames);
-  const forehandAnalysis = useForehandAnalysis(selectedStroke, uploadedFrames);
+  // 回放用骨架帧：优先上传视频提取的帧 → 示例球员预提取帧 → 模板回退
+  const sampleFrames = sampleResult?.frames ?? null;
+  const replayFrames = uploadedFrames ?? sampleFrames ?? undefined;
+
+  const pose = usePoseReplay(replayFrames);
+  const forehandAnalysis = useForehandAnalysis(selectedStroke, replayFrames);
 
   // 个人基线：基于当前 session 中除选中击球外的有效 strokes 构建
   const personalBaseline = useMemo<PersonalBaseline>(() => {
-    const poseFrames = uploadedFrames ?? (poseTemplate.frames as unknown as PoseFrame[]);
+    const poseFrames = replayFrames ?? (poseTemplate.frames as unknown as PoseFrame[]);
     // 收集当前 session 中除选中击球外的有效 strokes 的 checkpoints
     const allCheckpoints: ForehandCheckpoint[][] = [];
     for (const stroke of strokes) {
@@ -109,11 +170,20 @@ export function SessionWorkspace() {
       }
     }
     return buildPersonalBaseline(allCheckpoints, 1);
-  }, [strokes, selectedStrokeId, uploadedFrames]);
+  }, [strokes, selectedStrokeId, replayFrames]);
 
   // AI 教练解读
   const [aiExplanation, setAiExplanation] = useState<ExplanationResponse | null>(null);
   const [aiLoading, setAiLoading] = useState(false);
+
+  // 上次训练重点（localStorage 读取）
+  const [trainingFocus, setTrainingFocus] = useState<SavedTrainingFocus | null>(null);
+  useEffect(() => {
+    setTrainingFocus(loadTrainingFocus());
+  }, []);
+
+  // 底部视图切换：趋势 vs 一致性
+  const [bottomView, setBottomView] = useState<'trend' | 'consistency'>('trend');
 
   const handleGetAIExplanation = useCallback(async () => {
     if (!forehandAnalysis) return;
@@ -166,6 +236,7 @@ export function SessionWorkspace() {
   return (
     <Layout>
       <div className="workspace">
+        <h1 className="workspace-visually-hidden">分析结果</h1>
         {/* 顶部 Session 切换栏 */}
         <div className="workspace-topbar">
           <div className="workspace-sessions">
@@ -180,7 +251,7 @@ export function SessionWorkspace() {
             ))}
           </div>
           <div className="workspace-stats">
-            <span className="brutal-tag" style={{ background: 'var(--color-accent-green)', color: '#fff' }}>
+            <span className="brutal-tag" style={{ background: 'var(--status-success)', color: 'var(--color-text-inverse)' }}>
               有效 {validCount}
             </span>
             <span className="brutal-tag">
@@ -195,7 +266,7 @@ export function SessionWorkspace() {
         {/* 质量状态 */}
         <div className="workspace-quality">
           <span className={`brutal-tag ${activeSessionData.quality.passed ? '' : ''}`}
-            style={activeSessionData.quality.passed ? { background: 'var(--color-accent-green)', color: '#fff' } : { background: 'var(--color-danger)', color: '#fff' }}>
+            style={activeSessionData.quality.passed ? { background: 'var(--status-success)', color: 'var(--color-text-inverse)' } : { background: 'var(--status-danger)', color: 'var(--color-text-inverse)' }}>
             {activeSessionData.quality.passed ? '质量通过' : '质量警告'}
           </span>
           <span className="workspace-quality-info">
@@ -205,23 +276,71 @@ export function SessionWorkspace() {
           </span>
           {activeSessionData.quality.warnings.length > 0 && (
             <span className="workspace-quality-warn">
-              ⚠️ {activeSessionData.quality.warnings.join(' · ')}
+              {activeSessionData.quality.warnings.join(' · ')}
             </span>
           )}
         </div>
 
-        {/* 三栏主工作区 */}
-        <div className="workspace-main">
-          <div className="workspace-left">
-            <StrokeList
-              strokes={strokes}
-              selectedStrokeId={selectedStrokeId}
-              onSelect={selectStroke}
-              onToggleStatus={handleToggleStatus}
-            />
+        {/* 上次训练重点横幅 */}
+        {trainingFocus && (
+          <div className="workspace-focus-banner">
+            <div className="workspace-focus-banner-header">
+              <span>本次训练重点</span>
+              <button
+                className="workspace-focus-banner-close"
+                onClick={() => {
+                  clearTrainingFocus();
+                  setTrainingFocus(null);
+                }}
+                title="完成对照，清除重点"
+              >
+                ✓ 完成对照
+              </button>
+            </div>
+            <div className="workspace-focus-banner-body">
+              <strong>{trainingFocus.title}</strong>
+              <p>{trainingFocus.instruction}</p>
+              <div className="workspace-focus-banner-focuses">
+                {trainingFocus.topFocuses.map((f, i) => (
+                  <span key={i} className={`brutal-tag small ${f.improved ? 'tag-stable' : 'tag-focus'}`}>
+                    {f.improved ? '巩固' : '重点'}: {f.title.replace(/^(巩固|聚焦)/, '')}
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
+        )}
 
-          <div className="workspace-center">
+        {/* 纵向主工作区：击球列表 → 视频 → AI解读 → 雷达图 → 指标 → 技术要点 */}
+        <div className="workspace-main workspace-main-vertical">
+          {/* 击球列表 */}
+          <StrokeList
+            strokes={strokes}
+            selectedStrokeId={selectedStrokeId}
+            onSelect={selectStroke}
+            onToggleStatus={handleToggleStatus}
+          />
+
+          {/* 视频骨架叠加（占满宽度） */}
+          {sampleLoading && (
+            <div className="workspace-pose-loading">
+              <div className="workspace-pose-loading-spinner" />
+              <span>正在分析示例视频...</span>
+              <span className="workspace-pose-loading-hint">提取骨架 + 检测击球 + 计算指标，首次约需 10-30 秒</span>
+            </div>
+          )}
+          {sampleError && (
+            <div className="workspace-pose-loading workspace-pose-error">
+              <span>骨架提取失败：{sampleError}</span>
+              <button
+                className="brutal-btn small"
+                onClick={() => { setSampleResult(null); setSampleError(null); }}
+              >
+                重试
+              </button>
+            </div>
+          )}
+          {!sampleLoading && !sampleError && (
             <PoseReplay
               frames={pose.frames}
               currentFrame={pose.currentFrame}
@@ -230,96 +349,131 @@ export function SessionWorkspace() {
               peakFrameIndex={pose.peakFrameIndex}
               progress={pose.progress}
               stageLabel={pose.stageLabel}
+              isPlaying={pose.isPlaying}
               onProgressChange={pose.setFrameByProgress}
+              onTogglePlay={pose.togglePlay}
+              onStepBackward={pose.stepBackward}
+              onStepForward={pose.stepForward}
+              videoUrl={videoUrlForReplay}
             />
-          </div>
+          )}
 
-          <div className="workspace-right">
-            <MetricCard stroke={selectedStroke} />
-            <ForehandChecklist
-              analysis={forehandAnalysis}
-              baseline={personalBaseline}
-              onJumpToCategory={handleJumpToCategory}
-            />
-
-            {/* AI 教练解读 */}
-            <div className="ai-coach">
-              <div className="ai-coach-header">
-                <span>AI 教练解读</span>
-                {aiExplanation && (
-                  <span className={`ai-coach-source ${aiExplanation.source}`}>
-                    {aiExplanation.source === 'ai' ? 'DeepSeek' : '规则模板'}
-                  </span>
-                )}
-              </div>
-
-              {aiLoading && (
-                <div className="ai-coach-loading">正在生成解读...</div>
-              )}
-
-              {!aiLoading && aiExplanation && (
-                <>
-                  <div className="ai-coach-text">{aiExplanation.text}</div>
-                  {aiExplanation.confidenceTiers &&
-                    (aiExplanation.confidenceTiers.high.length > 0 ||
-                      aiExplanation.confidenceTiers.medium.length > 0 ||
-                      aiExplanation.confidenceTiers.low.length > 0) && (
-                      <div className="ai-coach-tiers">
-                        {aiExplanation.confidenceTiers.high.length > 0 && (
-                          <div className="ai-coach-tier ai-coach-tier--high">
-                            <span className="ai-coach-tier-label">高置信度</span>
-                            <span className="ai-coach-tier-items">
-                              {aiExplanation.confidenceTiers.high.join('、')}
-                            </span>
-                          </div>
-                        )}
-                        {aiExplanation.confidenceTiers.medium.length > 0 && (
-                          <div className="ai-coach-tier ai-coach-tier--medium">
-                            <span className="ai-coach-tier-label">⚠️ 中置信度</span>
-                            <span className="ai-coach-tier-items">
-                              {aiExplanation.confidenceTiers.medium.join('、')}
-                              <br />
-                              <span style={{ fontSize: '10px' }}>初步观察，建议复测确认</span>
-                            </span>
-                          </div>
-                        )}
-                        {aiExplanation.confidenceTiers.low.length > 0 && (
-                          <div className="ai-coach-tier ai-coach-tier--low">
-                            <span className="ai-coach-tier-label">低置信度</span>
-                            <span className="ai-coach-tier-items">
-                              {aiExplanation.confidenceTiers.low.join('、')}
-                              <br />
-                              <span style={{ fontSize: '10px' }}>不建议据此下结论，建议重新拍摄</span>
-                            </span>
-                          </div>
-                        )}
-                      </div>
-                    )}
-                  {forehandAnalysis && forehandAnalysis.overallConfidence < 0.6 && (
-                    <div className="ai-coach-disclaimer">
-                      ⚠️ 整体置信度偏低（{forehandAnalysis.overallConfidence.toFixed(2)}），以上解读仅供参考
-                    </div>
-                  )}
-                </>
-              )}
-
-              {!aiLoading && !aiExplanation && (
-                <button
-                  className="ai-coach-btn"
-                  onClick={handleGetAIExplanation}
-                  disabled={!forehandAnalysis}
-                >
-                  {isAIAvailable() ? '生成 AI 解读' : '生成解读（规则模式）'}
-                </button>
-              )}
-
-              {!isAIAvailable() && !aiExplanation && (
-                <div className="ai-coach-text" style={{ fontSize: '0.75rem', marginTop: '8px', color: 'var(--color-text-muted)' }}>
-                  未配置 DeepSeek API Key，将使用规则模板。在 .env 中配置 VITE_DEEPSEEK_API_KEY 和 VITE_AI_ENABLED=true 可启用 AI。
-                </div>
+          {/* AI 教练解读（视频正下方，作为总结） */}
+          <div className="ai-coach">
+            <div className="ai-coach-header">
+              <span>AI 教练解读</span>
+              {aiExplanation && (
+                <span className={`ai-coach-source ${aiExplanation.source}`}>
+                  {aiExplanation.source === 'ai' ? 'DeepSeek' : '规则模板'}
+                </span>
               )}
             </div>
+
+            {aiLoading && (
+              <div className="ai-coach-loading">正在生成解读...</div>
+            )}
+
+            {!aiLoading && aiExplanation && (
+              <>
+                <div className="ai-coach-text">{aiExplanation.text}</div>
+                {aiExplanation.confidenceTiers &&
+                  (aiExplanation.confidenceTiers.high.length > 0 ||
+                    aiExplanation.confidenceTiers.medium.length > 0 ||
+                    aiExplanation.confidenceTiers.low.length > 0) && (
+                    <div className="ai-coach-tiers">
+                      {aiExplanation.confidenceTiers.high.length > 0 && (
+                        <div className="ai-coach-tier ai-coach-tier--high">
+                          <span className="ai-coach-tier-label">高置信度</span>
+                          <span className="ai-coach-tier-items">
+                            {aiExplanation.confidenceTiers.high.join('、')}
+                          </span>
+                        </div>
+                      )}
+                      {aiExplanation.confidenceTiers.medium.length > 0 && (
+                        <div className="ai-coach-tier ai-coach-tier--medium">
+                          <span className="ai-coach-tier-label">中置信度</span>
+                          <span className="ai-coach-tier-items">
+                            {aiExplanation.confidenceTiers.medium.join('、')}
+                            <br />
+                            <span className="ai-coach-tier-hint">初步观察，建议复测确认</span>
+                          </span>
+                        </div>
+                      )}
+                      {aiExplanation.confidenceTiers.low.length > 0 && (
+                        <div className="ai-coach-tier ai-coach-tier--low">
+                          <span className="ai-coach-tier-label">低置信度</span>
+                          <span className="ai-coach-tier-items">
+                            {aiExplanation.confidenceTiers.low.join('、')}
+                            <br />
+                            <span className="ai-coach-tier-hint">不建议据此下结论，建议重新拍摄</span>
+                          </span>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                {forehandAnalysis && forehandAnalysis.overallConfidence < 0.6 && (
+                  <div className="ai-coach-disclaimer">
+                    整体置信度偏低（{forehandAnalysis.overallConfidence.toFixed(2)}），以上解读仅供参考
+                  </div>
+                )}
+                {/* 生成训练计划按钮 */}
+                <div className="ai-coach-actions">
+                  <button
+                    className="brutal-btn primary"
+                    onClick={() => {
+                      // 保存分析上下文到 sessionStorage，供训练计划页 AI 生成使用
+                      if (forehandAnalysis) {
+                        try {
+                          sessionStorage.setItem(
+                            'rallytrace_analysis_context',
+                            JSON.stringify({
+                              checkpoints: forehandAnalysis.checkpoints,
+                              overallConfidence: forehandAnalysis.overallConfidence,
+                              strokeId: forehandAnalysis.strokeId,
+                            })
+                          );
+                        } catch {
+                          // sessionStorage 不可用时忽略
+                        }
+                      }
+                      navigate('/training-card');
+                    }}
+                  >
+                    生成训练计划 →
+                  </button>
+                </div>
+              </>
+            )}
+
+            {!aiLoading && !aiExplanation && (
+              <button
+                className="ai-coach-btn"
+                onClick={handleGetAIExplanation}
+                disabled={!forehandAnalysis}
+              >
+                {isAIAvailable() ? '生成 AI 解读' : '生成解读（规则模式）'}
+              </button>
+            )}
+
+            {!isAIAvailable() && !aiExplanation && (
+              <div className="ai-coach-text ai-coach-hint">
+                未配置 DeepSeek API Key，将使用规则模板。在 .env 中配置 VITE_DEEPSEEK_API_KEY 和 VITE_AI_ENABLED=true 可启用 AI。
+              </div>
+            )}
           </div>
+
+          {/* 技术要点雷达图（一眼看出各子项水平） */}
+          <SkillRadar analysis={forehandAnalysis} />
+
+          {/* 指标卡片 */}
+          <MetricCard stroke={selectedStroke} />
+
+          {/* 正手技术要点（详细分析） */}
+          <ForehandChecklist
+            analysis={forehandAnalysis}
+            baseline={personalBaseline}
+            onJumpToCategory={handleJumpToCategory}
+          />
         </div>
 
         {/* 底部 Session 指标概览 */}
@@ -351,18 +505,51 @@ export function SessionWorkspace() {
             ))}
           </div>
           <div className="workspace-summary-disclaimer">
-            ⚠️ 以上指标为基于二维视频的代理值，仅用于个人纵向比较，不是真实三维测量数据。
+            以上指标为基于二维视频的代理值，仅用于个人纵向比较，不是真实三维测量数据。
           </div>
         </div>
 
+        {/* 底部视图切换：趋势 vs 一致性 */}
+        <div className="workspace-bottom-toggle">
+          <button
+            className={`brutal-btn small ${bottomView === 'trend' ? 'primary' : ''}`}
+            onClick={() => setBottomView('trend')}
+          >
+            指标趋势
+          </button>
+          <button
+            className={`brutal-btn small ${bottomView === 'consistency' ? 'primary' : ''}`}
+            onClick={() => setBottomView('consistency')}
+          >
+            一致性热力图
+          </button>
+        </div>
+
         {/* 指标趋势曲线 */}
-        <TrendChart
-          strokes={strokes}
-          selectedStrokeId={selectedStrokeId}
-          metrics={TREND_METRICS}
-          onSelectStroke={selectStroke}
-        />
+        {bottomView === 'trend' && (
+          <TrendChart
+            strokes={strokes}
+            selectedStrokeId={selectedStrokeId}
+            metrics={TREND_METRICS}
+            onSelectStroke={selectStroke}
+          />
+        )}
+
+        {/* 一致性热力图 */}
+        {bottomView === 'consistency' && (
+          <ConsistencyHeatmap
+            strokes={strokes}
+            selectedStrokeId={selectedStrokeId}
+            onSelectStroke={selectStroke}
+          />
+        )}
       </div>
+      <MobileActionBar>
+        <Link to="/compare" className="brutal-btn primary">
+          对比 →
+        </Link>
+      </MobileActionBar>
+      <FloatingNav prevTo="/upload" prevLabel="上传视频" nextTo="/training-card" nextLabel="训练计划" />
     </Layout>
   );
 }

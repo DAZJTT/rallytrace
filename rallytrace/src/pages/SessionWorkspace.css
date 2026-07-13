@@ -1,97 +1,333 @@
+/* ==========================================================================
+   SessionWorkspace — Athletic Neo-Brutalism
+   三栏工作区：击球列表 | 姿态重放（视觉核心）| 指标+检查清单+AI教练
+   ========================================================================== */
+
+/* 视觉隐藏但屏幕阅读器可读（满足 h1 语义要求） */
+.workspace-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
 .workspace {
   display: flex;
   flex-direction: column;
-  gap: var(--space-md);
+  gap: var(--space-lg);
+  font-family: var(--font-body);
 }
 
-/* 顶部栏 */
+/* --------------------------------------------------------------------------
+   顶部 Session 切换栏
+   -------------------------------------------------------------------------- */
 .workspace-topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--space-md);
-  background: var(--color-bg-card);
-  border: var(--border-width) solid var(--color-border);
-  box-shadow: var(--shadow-md);
+  padding: var(--space-md) var(--space-lg);
+  background: var(--color-surface-primary);
+  border: var(--border-strong) solid var(--color-border-primary);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-offset-sm);
   flex-wrap: wrap;
-  gap: var(--space-sm);
+  gap: var(--space-md);
+  transition: transform var(--motion-fast) var(--ease-out),
+              box-shadow var(--motion-fast) var(--ease-out);
+}
+
+.workspace-topbar:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-offset-md);
 }
 
 .workspace-sessions {
   display: flex;
   gap: var(--space-sm);
+  flex-wrap: wrap;
 }
 
 .workspace-stats {
   display: flex;
   align-items: center;
   gap: var(--space-sm);
+  flex-wrap: wrap;
 }
 
-/* 质量状态 */
+/* --------------------------------------------------------------------------
+   质量状态栏
+   -------------------------------------------------------------------------- */
 .workspace-quality {
   display: flex;
   align-items: center;
   gap: var(--space-md);
   padding: var(--space-sm) var(--space-md);
-  background: var(--color-bg-card);
-  border: var(--border-width) solid var(--color-border);
-  box-shadow: 2px 2px 0 0 var(--color-border);
-  font-size: var(--font-size-xs);
+  background: var(--color-surface-secondary);
+  border: var(--border-default) solid var(--color-border-primary);
+  border-radius: var(--radius-xs);
+  box-shadow: var(--shadow-offset-xs);
+  font-family: var(--font-mono);
+  font-size: var(--text-label-md);
   flex-wrap: wrap;
 }
 
 .workspace-quality-info {
   color: var(--color-text-secondary);
-  font-weight: 700;
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
 }
 
 .workspace-quality-warn {
-  color: var(--color-accent-yellow);
-  font-weight: 700;
+  color: var(--status-warning-fg);
+  font-weight: var(--weight-black);
+  background: var(--status-warning-bg);
+  padding: var(--space-2xs) var(--space-sm);
+  border: var(--border-thin) solid var(--status-warning-border);
+  border-radius: var(--radius-xs);
 }
 
-/* 三栏主工作区 */
-.workspace-main {
-  display: grid;
-  grid-template-columns: 240px 1fr 300px;
-  gap: var(--space-md);
-  align-items: start;
-}
-
-.workspace-left,
-.workspace-center,
-.workspace-right {
+/* --------------------------------------------------------------------------
+   训练重点横幅
+   -------------------------------------------------------------------------- */
+.workspace-focus-banner {
+  background: var(--color-brand-soft);
+  border: var(--border-strong) solid var(--color-border-primary);
+  border-left: var(--border-emphasis) solid var(--color-brand);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-offset-md);
+  padding: var(--space-lg);
   display: flex;
   flex-direction: column;
-  gap: var(--space-md);
+  gap: var(--space-sm);
+  transition: transform var(--motion-default) var(--ease-out),
+              box-shadow var(--motion-default) var(--ease-out);
 }
 
-/* 底部指标概览 */
-.workspace-summary {
-  border: var(--border-width) solid var(--color-border);
-  background: var(--color-bg-card);
-  box-shadow: var(--shadow-md);
+.workspace-focus-banner:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-offset-lg);
 }
 
-.workspace-summary-title {
-  font-size: var(--font-size-sm);
-  font-weight: 900;
-  text-transform: uppercase;
-  padding: var(--space-md);
-  border-bottom: var(--border-width) solid var(--color-border);
-  background: var(--color-accent);
-  color: #fff;
+.workspace-focus-banner-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  font-family: var(--font-display);
+  font-size: var(--text-heading-sm);
+  font-weight: var(--weight-black);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-text-primary);
+}
+
+.workspace-focus-banner-close {
+  padding: var(--space-2xs) var(--space-sm);
+  border: var(--border-default) solid var(--color-border-primary);
+  background: var(--color-surface-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-label-sm);
+  font-weight: var(--weight-black);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  cursor: pointer;
+  border-radius: var(--radius-xs);
+  box-shadow: var(--shadow-offset-xs);
+  transition: transform var(--motion-fast) var(--ease-out),
+              box-shadow var(--motion-fast) var(--ease-out),
+              background var(--motion-fast) var(--ease-out);
+}
+
+.workspace-focus-banner-close:hover {
+  background: var(--color-brand);
+  color: var(--color-brand-fg);
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-offset-sm);
+}
+
+.workspace-focus-banner-close:active {
+  transform: translate(1px, 1px);
+  box-shadow: var(--shadow-pressed);
+}
+
+.workspace-focus-banner-body {
+  font-family: var(--font-body);
+  font-size: var(--text-body-sm);
+  color: var(--color-text-primary);
+  line-height: var(--leading-normal);
+}
+
+.workspace-focus-banner-body strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--text-heading-md);
+  font-weight: var(--weight-black);
+  margin-bottom: var(--space-2xs);
+}
+
+.workspace-focus-banner-body p {
+  color: var(--color-text-secondary);
+  font-size: var(--text-label-md);
+  margin: 0 0 var(--space-sm) 0;
+  line-height: var(--leading-relaxed);
+}
+
+.workspace-focus-banner-focuses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+/* 训练重点标签（非 brutal-tag，独立类名） */
+.tag-stable {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-3xs) var(--space-sm);
+  background: var(--status-success);
+  color: var(--color-text-inverse);
+  border: var(--border-default) solid var(--color-border-primary);
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  font-size: var(--text-label-sm);
+  font-weight: var(--weight-black);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+}
+
+.tag-focus {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-3xs) var(--space-sm);
+  background: var(--color-brand);
+  color: var(--color-brand-fg);
+  border: var(--border-default) solid var(--color-border-primary);
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  font-size: var(--text-label-sm);
+  font-weight: var(--weight-black);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+}
+
+/* --------------------------------------------------------------------------
+   底部视图切换
+   -------------------------------------------------------------------------- */
+.workspace-bottom-toggle {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+/* --------------------------------------------------------------------------
+   纵向主工作区：击球列表 → 视频 → 分析 → 报告
+   -------------------------------------------------------------------------- */
+.workspace-main-vertical {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  align-items: stretch;
+}
+
+/* 视频区占满宽度 */
+.workspace-main-vertical > .pose-replay {
+  width: 100%;
+}
+
+/* 骨架提取 loading */
+.workspace-pose-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: var(--space-xl) var(--space-lg);
+  background: var(--video-bg);
+  border: var(--border-strong) solid var(--color-border-primary);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-offset-md);
+  color: var(--video-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-label-md);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  aspect-ratio: 16 / 9;
+}
+
+.workspace-pose-loading-spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--video-border);
+  border-top-color: var(--color-brand);
+  border-radius: 50%;
+  animation: workspace-pose-spin 0.8s linear infinite;
+}
+
+@keyframes workspace-pose-spin {
+  to { transform: rotate(360deg); }
+}
+
+.workspace-pose-loading-hint {
+  font-size: var(--text-label-sm);
+  opacity: 0.7;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.workspace-pose-error {
+  color: var(--status-danger);
+}
+
+/* 中栏视频区作为视觉核心 */
+.workspace-center {
+  min-width: 0;
+}
+
+/* 右栏：指标 + 要点 + AI */
+
+/* --------------------------------------------------------------------------
+   底部指标概览
+   -------------------------------------------------------------------------- */
+.workspace-summary {
+  border: var(--border-strong) solid var(--color-border-primary);
+  background: var(--color-surface-primary);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-offset-md);
+  overflow: hidden;
+}
+
+.workspace-summary-title {
+  font-family: var(--font-display);
+  font-size: var(--text-heading-sm);
+  font-weight: var(--weight-black);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: var(--border-strong) solid var(--color-border-primary);
+  background: var(--color-text-primary);
+  color: var(--color-text-inverse);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
 }
 
 .workspace-summary-count {
-  font-size: var(--font-size-xs);
-  font-weight: 700;
-  background: rgba(255,255,255,0.2);
-  padding: 2px 8px;
+  font-family: var(--font-mono);
+  font-size: var(--text-label-md);
+  font-weight: var(--weight-bold);
+  background: var(--color-brand);
+  color: var(--color-brand-fg);
+  padding: var(--space-3xs) var(--space-sm);
+  border: var(--border-default) solid var(--color-border-primary);
+  border-radius: var(--radius-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
 }
 
 .workspace-summary-grid {
@@ -101,9 +337,14 @@
 }
 
 .workspace-summary-item {
-  padding: var(--space-md);
+  padding: var(--space-lg);
   text-align: center;
-  border-right: 2px solid var(--color-border);
+  border-right: var(--border-default) solid var(--color-border-primary);
+  transition: background var(--motion-fast) var(--ease-out);
+}
+
+.workspace-summary-item:hover {
+  background: var(--color-brand-soft);
 }
 
 .workspace-summary-item:last-child {
@@ -111,125 +352,184 @@
 }
 
 .workspace-summary-label {
-  font-size: var(--font-size-xs);
-  font-weight: 700;
+  font-family: var(--font-body);
+  font-size: var(--text-label-sm);
+  font-weight: var(--weight-black);
   text-transform: uppercase;
-  color: var(--color-text-muted);
-  margin-bottom: 4px;
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-xs);
 }
 
 .workspace-summary-value {
-  font-size: var(--font-size-2xl);
-  font-weight: 900;
-  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: var(--text-data-lg);
+  font-weight: var(--weight-black);
+  color: var(--color-text-primary);
   font-variant-numeric: tabular-nums;
+  line-height: var(--leading-tight);
 }
 
 .workspace-summary-unit {
-  font-size: var(--font-size-sm);
-  font-weight: 700;
+  font-family: var(--font-mono);
+  font-size: var(--text-body-sm);
+  font-weight: var(--weight-bold);
   color: var(--color-text-secondary);
+  margin-left: var(--space-3xs);
 }
 
 .workspace-summary-range {
-  font-size: 10px;
-  color: var(--color-text-secondary);
-  margin-top: 4px;
-  font-weight: 700;
+  font-family: var(--font-mono);
+  font-size: var(--text-label-sm);
+  color: var(--color-text-tertiary);
+  margin-top: var(--space-xs);
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
 }
 
 .workspace-summary-conf {
-  font-size: 10px;
-  color: var(--color-text-muted);
-  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  color: var(--color-text-tertiary);
+  margin-top: var(--space-3xs);
+  font-weight: var(--weight-bold);
 }
 
 .workspace-summary-disclaimer {
-  font-size: 10px;
-  color: var(--color-text-muted);
-  padding: var(--space-md);
-  border-top: var(--border-width) solid var(--color-border);
-  background: var(--color-bg);
-  font-weight: 700;
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  color: var(--status-warning-fg);
+  padding: var(--space-md) var(--space-lg);
+  border-top: var(--border-default) solid var(--color-border-primary);
+  background: var(--status-warning-bg);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-normal);
 }
 
-/* AI 教练解读 */
+/* --------------------------------------------------------------------------
+   AI 教练解读
+   -------------------------------------------------------------------------- */
 .ai-coach {
-  border: var(--border-width) solid var(--color-border);
-  background: var(--color-bg-card);
-  box-shadow: var(--shadow-md);
+  border: var(--border-strong) solid var(--color-border-primary);
+  background: var(--color-surface-primary);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-offset-md);
+  overflow: hidden;
 }
 
 .ai-coach-header {
-  font-size: var(--font-size-sm);
-  font-weight: 900;
+  font-family: var(--font-display);
+  font-size: var(--text-heading-sm);
+  font-weight: var(--weight-black);
   text-transform: uppercase;
-  padding: var(--space-md);
-  border-bottom: var(--border-width) solid var(--color-border);
-  background: var(--color-text);
-  color: #fff;
+  letter-spacing: var(--tracking-wide);
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: var(--border-strong) solid var(--color-border-primary);
+  background: var(--color-text-primary);
+  color: var(--color-text-inverse);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: var(--space-sm);
 }
 
 .ai-coach-source {
-  font-size: 10px;
-  font-weight: 700;
-  padding: 2px 8px;
-  background: var(--color-accent);
-  color: #fff;
+  font-family: var(--font-mono);
+  font-size: var(--text-label-sm);
+  font-weight: var(--weight-black);
+  padding: var(--space-3xs) var(--space-sm);
+  background: var(--color-brand);
+  color: var(--color-brand-fg);
+  border: var(--border-default) solid var(--color-border-primary);
+  border-radius: var(--radius-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
 }
 
 .ai-coach-source.rule {
-  background: var(--color-text-muted);
+  background: var(--color-surface-secondary);
+  color: var(--color-text-secondary);
 }
 
 .ai-coach-loading {
-  padding: var(--space-md);
-  font-size: var(--font-size-sm);
+  padding: var(--space-lg);
+  font-family: var(--font-mono);
+  font-size: var(--text-body-sm);
   color: var(--color-text-secondary);
-  font-weight: 700;
+  font-weight: var(--weight-bold);
+  text-align: center;
 }
 
 .ai-coach-text {
-  padding: var(--space-md);
-  font-size: var(--font-size-sm);
-  color: var(--color-text);
-  line-height: 1.6;
-  font-weight: 500;
+  padding: var(--space-lg);
+  font-family: var(--font-body);
+  font-size: var(--text-body-md);
+  color: var(--color-text-primary);
+  line-height: var(--leading-relaxed);
+  font-weight: var(--weight-medium);
+}
+
+.ai-coach-tier-hint {
+  font-size: var(--text-caption);
+  display: block;
+}
+
+.ai-coach-hint {
+  font-size: var(--text-body-sm);
+  margin-top: var(--space-sm);
+  color: var(--color-text-tertiary);
 }
 
 .ai-coach-btn {
   display: block;
   width: 100%;
-  padding: var(--space-md);
-  border: none;
-  border-top: var(--border-width) solid var(--color-border);
-  background: var(--color-accent);
-  color: #fff;
-  font-family: var(--font-mono, monospace);
-  font-size: var(--font-size-sm);
-  font-weight: 900;
+  padding: var(--space-md) var(--space-lg);
+  border: var(--border-strong) solid var(--color-border-primary);
+  border-top-width: var(--border-default);
+  background: var(--color-brand);
+  color: var(--color-brand-fg);
+  font-family: var(--font-mono);
+  font-size: var(--text-body-sm);
+  font-weight: var(--weight-black);
   text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
   cursor: pointer;
-  transition: all var(--transition-fast, 0.1s);
+  border-radius: 0;
+  box-shadow: var(--shadow-offset-sm);
+  transition: transform var(--motion-fast) var(--ease-out),
+              box-shadow var(--motion-fast) var(--ease-out),
+              background var(--motion-fast) var(--ease-out);
 }
 
 .ai-coach-btn:hover:not(:disabled) {
-  background: var(--color-text);
+  background: var(--color-brand-hover);
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-offset-md);
+}
+
+.ai-coach-btn:active:not(:disabled) {
+  background: var(--color-brand-active);
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-pressed);
 }
 
 .ai-coach-btn:disabled {
-  background: var(--color-text-muted);
+  background: var(--color-surface-secondary);
+  color: var(--color-text-tertiary);
+  border-color: var(--disabled-border);
   cursor: not-allowed;
+  transform: none;
+  box-shadow: var(--shadow-offset-xs);
+  opacity: var(--disabled-opacity);
 }
 
-/* 置信度分级 */
+/* --------------------------------------------------------------------------
+   置信度分级展示
+   -------------------------------------------------------------------------- */
 .ai-coach-tiers {
-  padding: var(--space-md);
-  border-top: var(--border-width) solid var(--color-border);
-  background: var(--color-bg);
+  padding: var(--space-lg);
+  border-top: var(--border-default) solid var(--color-border-primary);
+  background: var(--color-surface-secondary);
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
@@ -239,83 +539,193 @@
   display: flex;
   align-items: flex-start;
   gap: var(--space-sm);
-  font-size: 11px;
-  font-weight: 700;
+  font-family: var(--font-body);
+  font-size: var(--text-label-md);
+  font-weight: var(--weight-bold);
 }
 
 .ai-coach-tier-label {
-  min-width: 64px;
-  padding: 2px 6px;
-  font-size: 10px;
-  font-weight: 900;
+  min-width: 72px;
+  padding: var(--space-3xs) var(--space-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-label-sm);
+  font-weight: var(--weight-black);
   text-transform: uppercase;
-  color: #fff;
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-text-inverse);
+  border: var(--border-default) solid var(--color-border-primary);
+  border-radius: var(--radius-xs);
+  text-align: center;
 }
 
 .ai-coach-tier--high .ai-coach-tier-label {
-  background: #059669;
+  background: var(--confidence-high);
 }
 
 .ai-coach-tier--medium .ai-coach-tier-label {
-  background: #d97706;
+  background: var(--confidence-medium);
 }
 
 .ai-coach-tier--low .ai-coach-tier-label {
-  background: #888;
+  background: var(--confidence-low);
 }
 
 .ai-coach-tier-items {
   color: var(--color-text-secondary);
-  line-height: 1.5;
+  line-height: var(--leading-normal);
   flex: 1;
+  font-family: var(--font-body);
+}
+
+.ai-coach-tier--high .ai-coach-tier-items {
+  background: var(--confidence-high-bg);
+  padding: var(--space-2xs) var(--space-sm);
+  border-left: var(--border-default) solid var(--confidence-high);
+}
+
+.ai-coach-tier--medium .ai-coach-tier-items {
+  background: var(--confidence-medium-bg);
+  padding: var(--space-2xs) var(--space-sm);
+  border-left: var(--border-default) solid var(--confidence-medium);
 }
 
 .ai-coach-tier--low .ai-coach-tier-items {
-  color: var(--color-text-muted);
+  background: var(--confidence-low-bg);
+  padding: var(--space-2xs) var(--space-sm);
+  border-left: var(--border-default) solid var(--confidence-low);
+  color: var(--color-text-tertiary);
   font-style: italic;
 }
 
 .ai-coach-disclaimer {
-  padding: var(--space-sm) var(--space-md);
-  border-top: var(--border-width) solid var(--color-border);
-  font-size: 10px;
-  color: var(--color-text-muted);
-  font-weight: 700;
-  background: rgba(220, 38, 38, 0.04);
+  padding: var(--space-sm) var(--space-lg);
+  border-top: var(--border-default) solid var(--color-border-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  color: var(--status-danger-fg);
+  font-weight: var(--weight-bold);
+  background: var(--status-danger-bg);
+  line-height: var(--leading-normal);
 }
 
-/* 响应式 */
-@media (max-width: 1024px) {
+/* AI 解读后的操作按钮区 */
+.ai-coach-actions {
+  padding: var(--space-md) var(--space-lg);
+  border-top: var(--border-default) solid var(--color-border-primary);
+  display: flex;
+  gap: var(--space-sm);
+  justify-content: flex-end;
+}
+
+/* --------------------------------------------------------------------------
+   响应式 — 768px 平板：三栏堆叠为单列
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
   .workspace-main {
     grid-template-columns: 1fr;
   }
+
   .workspace-summary-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
   .workspace-summary-item:nth-child(2n) {
     border-right: none;
   }
+
   .workspace-summary-item:nth-child(n+3) {
-    border-top: 2px solid var(--color-border);
+    border-top: var(--border-default) solid var(--color-border-primary);
+  }
+
+  .workspace-summary-item:nth-child(odd):not(:first-child) {
+    border-right: var(--border-default) solid var(--color-border-primary);
+  }
+
+  /* 1a. session 切换栏横向滚动（移动端） */
+  .workspace-sessions {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    flex-wrap: nowrap;
+  }
+
+  .workspace-sessions::-webkit-scrollbar {
+    height: 4px;
+  }
+
+  /* 1c. AI 教练区域移动端 padding 紧凑化 */
+  .ai-coach-text,
+  .ai-coach-loading,
+  .ai-coach-tiers {
+    padding: var(--space-md);
+  }
+
+  /* 1e. 底部 MobileActionBar 占位 */
+  .workspace {
+    padding-bottom: calc(var(--mobile-bottom-nav-height) + 60px);
   }
 }
 
+/* --------------------------------------------------------------------------
+   响应式 — 390px 手机：进一步紧凑
+   -------------------------------------------------------------------------- */
 @media (max-width: 390px) {
+  .workspace {
+    gap: var(--space-md);
+  }
+
   .workspace-topbar {
     flex-direction: column;
     align-items: stretch;
+    padding: var(--space-sm) var(--space-md);
   }
+
   .workspace-stats {
     justify-content: space-between;
   }
+
   .workspace-summary-grid {
     grid-template-columns: 1fr;
   }
+
   .workspace-summary-item {
     border-right: none;
-    border-bottom: 2px solid var(--color-border);
+    border-bottom: var(--border-default) solid var(--color-border-primary);
   }
+
   .workspace-summary-item:last-child {
     border-bottom: none;
+  }
+
+  .workspace-summary-item:nth-child(n+3) {
+    border-top: none;
+  }
+
+  .workspace-summary-value {
+    font-size: var(--text-data-md);
+  }
+
+  /* 1c. AI 教练文本字号缩小 */
+  .ai-coach-text {
+    font-size: var(--text-body-sm);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   响应式 — 360px 小屏：进一步紧凑
+   -------------------------------------------------------------------------- */
+@media (max-width: 360px) {
+  /* 1d. 各卡片 padding 缩小 */
+  .workspace-topbar,
+  .workspace-focus-banner,
+  .workspace-summary-item,
+  .ai-coach-text,
+  .ai-coach-tiers,
+  .ai-coach-loading {
+    padding: var(--space-sm);
+  }
+
+  /* 1d. 统计区 gap 缩小 */
+  .workspace-stats {
+    gap: var(--space-xs);
   }
 }

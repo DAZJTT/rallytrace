@@ -1,73 +1,350 @@
-/* ===== RallyTrace Neubrutalism 设计 Token ===== */
+/* ==========================================================================
+   RallyTrace Design System — Athletic Neo-Brutalism
+   Sports Editorial × Data-Driven Training Workspace
+   ========================================================================== */
 
 :root {
-  /* 基础色 */
-  --color-bg: #fef7e0;
-  --color-bg-card: #fff;
-  --color-bg-hover: #fff8e7;
+  /* ----------------------------------------------------------------------
+     1. Color Tokens — 基础色
+     ---------------------------------------------------------------------- */
+  --color-bg-primary: #f7f5ef;        /* 偏暖奶油白，降低疲劳 */
+  --color-bg-secondary: #eeebe2;      /* 浅灰偏暖，次级背景 */
+  --color-surface-primary: #ffffff;   /* 纯白卡片 */
+  --color-surface-secondary: #f4f1ea; /* 浅灰块 */
+  --color-surface-inset: #e8e4d8;     /* 凹陷区/输入框背景 */
 
-  /* 边框 */
-  --color-border: #1a1a2e;
-  --color-border-light: #4a4a6a;
-  --border-width: 3px;
-  --shadow-offset: 4px;
+  --color-text-primary: #0f172a;      /* 近黑，主文字 */
+  --color-text-secondary: #475569;    /* 深灰，次文字 */
+  --color-text-tertiary: #94a3b8;     /* 中灰，弱文字 */
+  --color-text-inverse: #ffffff;      /* 深色背景上的文字 */
 
-  /* 文字 */
-  --color-text: #1a1a2e;
-  --color-text-secondary: #4a4a6a;
-  --color-text-muted: #888;
+  --color-border-primary: #0f172a;    /* 近黑主边框 */
+  --color-border-secondary: #475569;  /* 深灰次边框 */
+  --color-border-tertiary: #cbd5e1;   /* 浅灰分隔线 */
 
-  /* 品牌色 */
-  --color-accent: #ff6b35;
-  --color-accent-hover: #e55a2b;
-  --color-accent-blue: #2563eb;
+  /* 兼容旧 token（渐进迁移，禁止新代码使用） */
+  --color-bg: var(--color-bg-primary);
+  --color-bg-card: var(--color-surface-primary);
+  --color-bg-hover: var(--color-surface-secondary);
+  --color-border: var(--color-border-primary);
+  --color-border-light: var(--color-border-secondary);
+  --color-text: var(--color-text-primary);
+  --color-text-muted: var(--color-text-tertiary);
+
+  /* ----------------------------------------------------------------------
+     2. Brand Color — 网球荧光黄绿（高强度强调，禁止大面积铺满）
+     ---------------------------------------------------------------------- */
+  --color-brand: #ccff00;             /* 酸性黄绿，核心强调 */
+  --color-brand-hover: #b8e600;       /* hover 加深 */
+  --color-brand-active: #a3cc00;      /* active 再深 */
+  --color-brand-fg: #0f172a;          /* 荧光色上的文字（深色保证对比度） */
+  --color-brand-soft: rgba(204, 255, 0, 0.12); /* 荧光软背景 */
+
+  /* 兼容旧 token */
+  --color-accent: var(--color-brand);
+  --color-accent-hover: var(--color-brand-hover);
+
+  /* ----------------------------------------------------------------------
+     3. Accent Colors — 辅助强调色（对比数据/训练提醒/信息类别）
+     ---------------------------------------------------------------------- */
+  --color-cobalt: #2563eb;            /* 钴蓝：对比数据/基线 */
+  --color-cobalt-hover: #1d4ed8;
+  --color-cobalt-soft: rgba(37, 99, 235, 0.10);
+
+  --color-coral: #ff5a36;             /* 珊瑚橙红：训练提醒/危险动作 */
+  --color-coral-hover: #e64a26;
+  --color-coral-soft: rgba(255, 90, 54, 0.10);
+
+  --color-violet: #7c3aed;            /* 紫色：次级重点/差异标注 */
+  --color-violet-hover: #6d28d9;
+  --color-violet-soft: rgba(124, 58, 237, 0.10);
+
+  /* 兼容旧 token */
+  --color-accent-blue: var(--color-cobalt);
   --color-accent-green: #059669;
   --color-accent-yellow: #d97706;
 
-  /* 语义色 */
-  --color-success: #059669;
-  --color-warning: #d97706;
-  --color-danger: #dc2626;
+  /* ----------------------------------------------------------------------
+     4. Status Colors — 每种含主色/背景/边框/文字
+     ---------------------------------------------------------------------- */
+  /* success */
+  --status-success: #059669;
+  --status-success-bg: rgba(5, 150, 105, 0.10);
+  --status-success-border: #059669;
+  --status-success-fg: #065f46;
 
-  /* 圆角 */
-  --radius-sm: 0px;
-  --radius-md: 0px;
-  --radius-lg: 0px;
+  /* warning */
+  --status-warning: #d97706;
+  --status-warning-bg: rgba(217, 119, 6, 0.10);
+  --status-warning-border: #d97706;
+  --status-warning-fg: #92400e;
 
-  /* 间距 */
-  --space-xs: 4px;
+  /* danger */
+  --status-danger: #dc2626;
+  --status-danger-bg: rgba(220, 38, 38, 0.08);
+  --status-danger-border: #dc2626;
+  --status-danger-fg: #991b1b;
+
+  /* info */
+  --status-info: #2563eb;
+  --status-info-bg: rgba(37, 99, 235, 0.08);
+  --status-info-border: #2563eb;
+  --status-info-fg: #1e40af;
+
+  /* neutral */
+  --status-neutral: #64748b;
+  --status-neutral-bg: rgba(100, 116, 139, 0.10);
+  --status-neutral-border: #64748b;
+  --status-neutral-fg: #475569;
+
+  /* confidence tiers */
+  --confidence-high: #059669;
+  --confidence-high-bg: rgba(5, 150, 105, 0.10);
+  --confidence-medium: #d97706;
+  --confidence-medium-bg: rgba(217, 119, 6, 0.10);
+  --confidence-low: #94a3b8;
+  --confidence-low-bg: rgba(148, 163, 184, 0.12);
+
+  /* 兼容旧 token */
+  --color-success: var(--status-success);
+  --color-warning: var(--status-warning);
+  --color-danger: var(--status-danger);
+
+  /* ----------------------------------------------------------------------
+     5. Chart Palette — 色盲友好、高对比、不依赖透明度
+     ---------------------------------------------------------------------- */
+  --chart-current: #ccff00;           /* 当前数据：品牌荧光 */
+  --chart-current-stroke: #0f172a;    /* 荧光需深色描边保证可见 */
+  --chart-baseline: #2563eb;          /* 基线/对比：钴蓝 */
+  --chart-target: #7c3aed;            /* 目标区域：紫色 */
+  --chart-muted: #94a3b8;             /* 弱化数据：中灰 */
+  --chart-grid: #e2e8f0;              /* 网格线 */
+  --chart-axis: #475569;              /* 坐标轴 */
+  --chart-positive: #059669;          /* 正向变化 */
+  --chart-negative: #dc2626;          /* 负向变化 */
+
+  /* ----------------------------------------------------------------------
+     6. Typography Tokens
+     ---------------------------------------------------------------------- */
+  /* 字体族 */
+  --font-display: 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+  --font-body: 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', 'Courier New', monospace;
+
+  /* 兼容旧 token */
+  --font-family: var(--font-body);
+  --font-mono-default: var(--font-mono);
+
+  /* 字号层级 */
+  --text-display-2xl: 48px;
+  --text-display-xl: 36px;
+  --text-display-lg: 28px;
+  --text-heading-xl: 24px;
+  --text-heading-lg: 20px;
+  --text-heading-md: 16px;
+  --text-heading-sm: 14px;
+  --text-body-lg: 16px;
+  --text-body-md: 14px;
+  --text-body-sm: 12px;
+  --text-label-lg: 13px;
+  --text-label-md: 11px;
+  --text-label-sm: 10px;
+  --text-caption: 10px;
+  --text-data-2xl: 36px;
+  --text-data-xl: 28px;
+  --text-data-lg: 22px;
+  --text-data-md: 16px;
+
+  /* 字重 */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-black: 900;
+
+  /* 行高 */
+  --leading-tight: 1.1;
+  --leading-snug: 1.3;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.7;
+
+  /* 字间距 */
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.04em;
+  --tracking-wider: 0.08em;
+
+  /* 兼容旧 token */
+  --font-size-xs: var(--text-label-sm);
+  --font-size-sm: var(--text-body-sm);
+  --font-size-base: var(--text-body-md);
+  --font-size-lg: var(--text-body-lg);
+  --font-size-xl: var(--text-heading-lg);
+  --font-size-2xl: var(--text-heading-xl);
+  --font-size-3xl: var(--text-display-lg);
+  --font-size-4xl: var(--text-display-xl);
+
+  /* ----------------------------------------------------------------------
+     7. Spacing Tokens — 4px 基础
+     ---------------------------------------------------------------------- */
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 6px;
   --space-sm: 8px;
-  --space-md: 16px;
-  --space-lg: 24px;
-  --space-xl: 32px;
-  --space-2xl: 48px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+  --space-3xl: 48px;
+  --space-4xl: 64px;
 
-  /* 字体 */
-  --font-family: 'Courier New', 'SF Mono', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', monospace;
-  --font-size-xs: 10px;
-  --font-size-sm: 12px;
-  --font-size-base: 14px;
-  --font-size-lg: 16px;
-  --font-size-xl: 20px;
-  --font-size-2xl: 24px;
-  --font-size-3xl: 32px;
-  --font-size-4xl: 40px;
+  /* 兼容旧 token（8px 体系映射到 4px 体系） */
+  --space-xs-old: 4px;
 
-  /* 阴影 - Neubrutalism 硬阴影 */
-  --shadow-sm: 3px 3px 0 0 var(--color-border);
-  --shadow-md: 4px 4px 0 0 var(--color-border);
-  --shadow-lg: 6px 6px 0 0 var(--color-border);
+  /* ----------------------------------------------------------------------
+     8. Radius Tokens — 新粗野主义减少圆角
+     ---------------------------------------------------------------------- */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-pill: 9999px;
 
-  /* 过渡 */
-  --transition-fast: 0.1s ease;
-  --transition-normal: 0.15s ease;
+  /* 兼容旧 token */
+  --radius-sm-old: var(--radius-xs);
+  --radius-md-old: var(--radius-sm);
+  --radius-lg-old: var(--radius-md);
 
-  /* 布局 */
-  --max-width: 1280px;
-  --header-height: 56px;
+  /* ----------------------------------------------------------------------
+     9. Border Tokens
+     ---------------------------------------------------------------------- */
+  --border-thin: 1px;
+  --border-default: 2px;
+  --border-strong: 3px;
+  --border-emphasis: 4px;
+
+  /* 兼容旧 token */
+  --border-width: var(--border-strong);
+
+  /* ----------------------------------------------------------------------
+     10. Shadow Tokens — 偏移硬阴影（右下方向统一）
+     ---------------------------------------------------------------------- */
+  --shadow-offset-xs: 2px 2px 0 0 var(--color-border-primary);
+  --shadow-offset-sm: 3px 3px 0 0 var(--color-border-primary);
+  --shadow-offset-md: 4px 4px 0 0 var(--color-border-primary);
+  --shadow-offset-lg: 6px 6px 0 0 var(--color-border-primary);
+  --shadow-offset-xl: 8px 8px 0 0 var(--color-border-primary);
+  --shadow-pressed: 0 0 0 0 var(--color-border-primary);
+  --shadow-focus: 0 0 0 3px var(--color-brand);
+
+  /* 兼容旧 token */
+  --shadow-sm: var(--shadow-offset-sm);
+  --shadow-md: var(--shadow-offset-md);
+  --shadow-lg: var(--shadow-offset-lg);
+  --shadow-offset: 4px;
+
+  /* ----------------------------------------------------------------------
+     11. Motion Tokens
+     ---------------------------------------------------------------------- */
+  --motion-fast: 100ms;
+  --motion-default: 180ms;
+  --motion-slow: 280ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* 兼容旧 token */
+  --transition-fast: var(--motion-fast) var(--ease-out);
+  --transition-normal: var(--motion-default) var(--ease-out);
+
+  /* ----------------------------------------------------------------------
+     12. Layout Tokens
+     ---------------------------------------------------------------------- */
+  --max-width-page: 1280px;
+  --max-width-content: 1200px;
+  --header-height: 60px;
+  --page-padding-x: var(--space-2xl);
+  --page-padding-y: var(--space-2xl);
+  --module-gap: var(--space-2xl);
+  --card-padding: var(--space-xl);
+  --nav-item-padding: 10px 16px;
+
+  /* 兼容旧 token */
+  --max-width: var(--max-width-page);
+
+  /* ----------------------------------------------------------------------
+     13. Video Workspace Tokens
+     ---------------------------------------------------------------------- */
+  --video-bg: #0a0e1a;              /* 深色近黑背景 */
+  --video-surface: #131829;         /* 视频区次级深色 */
+  --video-border: var(--color-border-primary);
+  --video-accent: var(--color-brand);
+  --video-text: #e2e8f0;
+  --video-text-muted: #64748b;
+  --video-overlay: rgba(10, 14, 26, 0.85);
+  --video-aspect-ratio: 16 / 9;
+
+  /* ----------------------------------------------------------------------
+     14. Z-index System
+     ---------------------------------------------------------------------- */
+  --z-base: 0;
+  --z-content: 1;
+  --z-sticky: 100;
+  --z-header: 200;
+  --z-dropdown: 500;
+  --z-drawer: 800;
+  --z-modal: 900;
+  --z-toast: 1000;
+  --z-tooltip: 1100;
+
+  /* ----------------------------------------------------------------------
+     15. Responsive Breakpoints
+     ---------------------------------------------------------------------- */
+  --bp-mobile: 390px;
+  --bp-tablet: 768px;
+  --bp-desktop: 1024px;
+  --bp-wide: 1280px;
+
+  /* ----------------------------------------------------------------------
+     16. Accessibility Tokens
+     ---------------------------------------------------------------------- */
+  --focus-outline: 3px solid var(--color-brand);
+  --focus-outline-offset: 2px;
+  --disabled-opacity: 0.55;
+  --disabled-border: var(--color-border-tertiary);
+
+  /* ----------------------------------------------------------------------
+     17. Mobile Tokens — 触控目标 / Safe Area / 移动布局 / 移动动效
+     ---------------------------------------------------------------------- */
+  --touch-target-min: 44px;          /* WCAG 最小触控目标 */
+  --touch-target-comfort: 48px;     /* 舒适触控 */
+  --touch-gap-min: 8px;             /* 触控元素间最小间距 */
+
+  /* Safe Area */
+  --safe-area-top: env(safe-area-inset-top, 0px);
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-area-left: env(safe-area-inset-left, 0px);
+  --safe-area-right: env(safe-area-inset-right, 0px);
+
+  /* Mobile Layout */
+  --mobile-header-height: 56px;
+  --mobile-bottom-nav-height: calc(56px + var(--safe-area-bottom));
+  --mobile-page-padding-x: var(--space-md);    /* 12px，窄屏 */
+  --mobile-page-padding-y: var(--space-md);
+  --mobile-card-padding: var(--space-md);
+  --mobile-sheet-radius: var(--radius-lg);    /* Bottom Sheet 圆角（仅在移动端用） */
+  --mobile-sticky-action-h: calc(56px + var(--safe-area-bottom));
+
+  /* Mobile Motion */
+  --motion-sheet: 240ms var(--ease-out);   /* Bottom Sheet 滑入 */
+  --motion-nav: 180ms var(--ease-out);     /* 底部导航切换 */
 }
 
-/* 全局重置 */
+/* ==========================================================================
+   全局重置
+   ========================================================================== */
+
 *,
 *::before,
 *::after {
@@ -79,105 +356,264 @@
 html {
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 body {
-  font-family: var(--font-family);
-  background: var(--color-bg);
-  color: var(--color-text);
-  line-height: 1.6;
+  font-family: var(--font-body);
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  line-height: var(--leading-normal);
+  /* 移动端使用 dvh 避免地址栏伸缩导致布局跳动；兼容回退 100vh */
   min-height: 100vh;
-  background-image: radial-gradient(circle, #1a1a2e 1px, transparent 1px);
-  background-size: 24px 24px;
+  min-height: 100dvh;
+  /* 网球场线式点阵纹理，极淡 */
+  background-image:
+    radial-gradient(circle, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+  background-size: 20px 20px;
 }
 
 a {
-  color: var(--color-text);
+  color: var(--color-text-primary);
   text-decoration: none;
 }
 
 button {
-  font-family: var(--font-family);
+  font-family: var(--font-body);
   cursor: pointer;
   border: none;
   background: none;
+  color: inherit;
 }
 
-/* 通用 Neubrutalism 卡片 */
+input, textarea, select {
+  font-family: var(--font-body);
+}
+
+/* 等宽数字全局特性 */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+
+/* ==========================================================================
+   基础组件 — 新粗野主义按钮
+   ========================================================================== */
+
+.brutal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: 12px 20px;
+  font-family: var(--font-body);
+  font-size: var(--text-label-lg);
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  border: var(--border-strong) solid var(--color-border-primary);
+  box-shadow: var(--shadow-offset-sm);
+  transition: transform var(--motion-fast) var(--ease-out),
+              box-shadow var(--motion-fast) var(--ease-out),
+              background var(--motion-fast) var(--ease-out);
+  cursor: pointer;
+  background: var(--color-surface-primary);
+  color: var(--color-text-primary);
+  border-radius: var(--radius-xs);
+  position: relative;
+}
+
+.brutal-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-offset-md);
+}
+
+.brutal-btn:active,
+.brutal-btn.pressed {
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-pressed);
+}
+
+.brutal-btn:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-outline-offset);
+}
+
+.brutal-btn:disabled {
+  opacity: var(--disabled-opacity);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: var(--shadow-offset-xs);
+  border-color: var(--disabled-border);
+}
+
+/* Primary — 品牌荧光黄绿 */
+.brutal-btn.primary {
+  background: var(--color-brand);
+  color: var(--color-brand-fg);
+  border-color: var(--color-border-primary);
+}
+
+.brutal-btn.primary:hover {
+  background: var(--color-brand-hover);
+}
+
+.brutal-btn.primary:active {
+  background: var(--color-brand-active);
+}
+
+/* Secondary — 钴蓝 */
+.brutal-btn.secondary {
+  background: var(--color-cobalt);
+  color: var(--color-text-inverse);
+}
+
+.brutal-btn.secondary:hover {
+  background: var(--color-cobalt-hover);
+}
+
+/* Danger — 珊瑚红 */
+.brutal-btn.danger {
+  background: var(--status-danger);
+  color: var(--color-text-inverse);
+}
+
+.brutal-btn.danger:hover {
+  background: #b91c1c;
+}
+
+/* Tertiary — 无背景 */
+.brutal-btn.tertiary {
+  background: transparent;
+  border-color: var(--color-border-tertiary);
+  box-shadow: none;
+  color: var(--color-text-secondary);
+}
+
+.brutal-btn.tertiary:hover {
+  border-color: var(--color-border-primary);
+  color: var(--color-text-primary);
+  transform: none;
+  box-shadow: none;
+}
+
+/* Small */
+.brutal-btn.small {
+  padding: 6px 12px;
+  font-size: var(--text-label-md);
+  box-shadow: var(--shadow-offset-xs);
+  border-width: var(--border-default);
+}
+
+.brutal-btn.small:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-offset-sm);
+}
+
+.brutal-btn.small:active {
+  transform: translate(1px, 1px);
+  box-shadow: var(--shadow-pressed);
+}
+
+/* ==========================================================================
+   基础组件 — 新粗野主义卡片
+   ========================================================================== */
+
 .brutal-card {
-  background: var(--color-bg-card);
-  border: var(--border-width) solid var(--color-border);
-  padding: var(--space-lg);
-  box-shadow: var(--shadow-md);
-  transition: all var(--transition-normal);
+  background: var(--color-surface-primary);
+  border: var(--border-strong) solid var(--color-border-primary);
+  padding: var(--card-padding);
+  box-shadow: var(--shadow-offset-md);
+  transition: transform var(--motion-default) var(--ease-out),
+              box-shadow var(--motion-default) var(--ease-out);
+  border-radius: var(--radius-sm);
 }
 
 .brutal-card:hover {
   transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 0 var(--color-border);
+  box-shadow: var(--shadow-offset-lg);
 }
 
-/* 通用 Neubrutalism 按钮 */
-.brutal-btn {
+/* ==========================================================================
+   基础组件 — 标签
+   ========================================================================== */
+
+.brutal-tag {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-sm);
-  padding: 12px 24px;
-  font-size: var(--font-size-sm);
-  font-weight: 700;
-  font-family: var(--font-family);
+  padding: 3px 8px;
+  font-size: var(--text-label-md);
+  font-weight: var(--weight-bold);
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  border: var(--border-width) solid var(--color-border);
-  box-shadow: var(--shadow-sm);
-  transition: all var(--transition-fast);
-  cursor: pointer;
-  background: var(--color-bg-card);
-  color: var(--color-text);
+  letter-spacing: var(--tracking-wide);
+  border: var(--border-default) solid var(--color-border-primary);
+  background: var(--color-surface-primary);
+  color: var(--color-text-primary);
+  border-radius: var(--radius-xs);
+  white-space: nowrap;
 }
 
-.brutal-btn:hover {
-  transform: translate(3px, 3px);
-  box-shadow: none;
+.brutal-tag.small {
+  padding: 1px 6px;
+  font-size: var(--text-label-sm);
 }
 
-.brutal-btn:active {
-  transform: translate(3px, 3px);
-  box-shadow: none;
+/* 状态标签变体 */
+.brutal-tag.tag-stable { background: var(--status-success); color: #fff; border-color: var(--color-border-primary); }
+.brutal-tag.tag-focus { background: var(--color-brand); color: var(--color-brand-fg); }
+.brutal-tag.tag-warn { background: var(--status-warning); color: #fff; }
+.brutal-tag.tag-danger { background: var(--status-danger); color: #fff; }
+
+/* ==========================================================================
+   无障碍 — 降低动效
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
-.brutal-btn.primary {
-  background: var(--color-accent);
-  color: #fff;
+/* ==========================================================================
+   响应式 — 小屏调整 token（§四 5 段断点）
+   移动端字号覆盖仅在小屏生效，不改 :root 默认值
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  :root {
+    --text-display-2xl: 32px;
+    --text-display-xl: 26px;
+    --text-display-lg: 22px;
+    --page-padding-x: var(--space-lg);
+    --page-padding-y: var(--space-lg);
+    --module-gap: var(--space-xl);
+    --card-padding: var(--space-lg);
+    --header-height: var(--mobile-header-height);
+  }
 }
 
-.brutal-btn.small {
-  padding: 6px 12px;
-  font-size: var(--font-size-xs);
-  box-shadow: 2px 2px 0 0 var(--color-border);
-}
-
-.brutal-btn.small:hover {
-  transform: translate(2px, 2px);
-}
-
-/* 标签 */
-.brutal-tag {
-  display: inline-block;
-  padding: 2px 8px;
-  font-size: var(--font-size-xs);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  border: 2px solid var(--color-border);
-}
-
-/* 响应式 */
 @media (max-width: 390px) {
   :root {
-    --font-size-base: 13px;
-    --shadow-offset: 3px;
+    --text-display-2xl: 28px;
+    --text-display-xl: 24px;
+    --text-display-lg: 20px;
+    --page-padding-x: var(--space-md);
+    --page-padding-y: var(--space-md);
+    --shadow-offset-md: 3px 3px 0 0 var(--color-border-primary);
+    --shadow-offset-lg: 4px 4px 0 0 var(--color-border-primary);
   }
-  .brutal-card { padding: var(--space-md); }
-  .brutal-btn { padding: 10px 18px; font-size: var(--font-size-xs); }
+  .brutal-card { padding: var(--space-lg); }
+  .brutal-btn { padding: 10px 16px; font-size: var(--text-label-md); }
+}
+
+@media (max-width: 360px) {
+  :root {
+    --page-padding-x: var(--space-sm);
+    --page-padding-y: var(--space-sm);
+    --text-display-lg: 18px;
+  }
 }

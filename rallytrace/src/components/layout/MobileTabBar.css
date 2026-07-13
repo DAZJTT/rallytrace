@@ -1,0 +1,81 @@
+/* ==========================================================================
+   MobileTabBar — 移动端底部固定导航
+   仅 ≤768px 显示，5 项，荧光 active + 顶部 3px 荧光条
+   ========================================================================== */
+
+.mobile-tab-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--mobile-bottom-nav-height);
+  padding-bottom: var(--safe-area-bottom);
+  background: var(--color-text-primary);
+  border-top: var(--border-strong) solid var(--color-border-primary);
+  display: flex;
+  align-items: stretch;
+  justify-content: space-around;
+  z-index: var(--z-header);
+  box-sizing: border-box;
+}
+
+.mobile-tab-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: var(--touch-target-min);
+  color: rgba(255, 255, 255, 0.55);
+  position: relative;
+  transition: color var(--motion-nav);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-tab-item.active {
+  color: var(--color-brand);
+}
+
+/* 顶部 3px 荧光条（与桌面 active 下划线视觉语义一致） */
+.mobile-tab-item.active::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 25%;
+  right: 25%;
+  height: 3px;
+  background: var(--color-brand);
+}
+
+.mobile-tab-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+
+.mobile-tab-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-label-sm);
+  font-weight: var(--weight-black);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  line-height: 1;
+}
+
+.mobile-tab-item:active {
+  background: rgba(204, 255, 0, 0.08);
+}
+
+.mobile-tab-item:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: -3px;
+}
+
+/* 仅移动端显示 */
+@media (min-width: 769px) {
+  .mobile-tab-bar {
+    display: none;
+  }
+}

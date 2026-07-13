@@ -18,6 +18,7 @@ import type {
   CheckpointStatus,
   CheckpointCategory,
   JointName,
+  StageType,
 } from '../data/types';
 
 /* ===== 几何辅助函数 ===== */
@@ -591,30 +592,48 @@ function checkFollowThroughFinish(
 
 /**
  * 对单次击球执行完整的 16 要点分析（10 核心 + 6 新手补充）
+ *
+ * @param strokeId 击球 ID
+ * @param metrics 击球指标
+ * @param poseFrames 姿态帧序列（完整视频帧或 6 帧模板）
+ * @param stageFrameIndices 可选：当前击球 6 个阶段对应的帧索引。
+ *   - 提供时：按索引精确提取 6 帧，避免多 stroke 视频中 find(stage) 取错帧
+ *   - 不提供时：回退到 frames.find(stage) 逻辑（兼容 seed 6 帧模板）
  */
 export function analyzeForehand(
   strokeId: string,
   metrics: MetricSet,
-  poseFrames: PoseFrame[]
+  poseFrames: PoseFrame[],
+  stageFrameIndices?: Partial<Record<StageType, number>>
 ): ForehandAnalysisResult {
+  // 如果提供了 stageFrameIndices，按索引精确提取 6 帧
+  const analysisFrames: PoseFrame[] = stageFrameIndices
+    ? (['READY', 'LOAD', 'FORWARD_SWING', 'PEAK_PROXY', 'FOLLOW_THROUGH', 'RECOVERY'] as StageType[])
+        .map((stage) => {
+          const idx = stageFrameIndices[stage];
+          return idx !== undefined ? poseFrames[idx] : undefined;
+        })
+        .filter((f): f is PoseFrame => f !== undefined)
+    : poseFrames;
+
   const checkpoints: ForehandCheckpoint[] = [
-    checkHipRotation(poseFrames, metrics),
-    checkElbowLead(poseFrames, metrics),
-    checkWeightTransfer(poseFrames, metrics),
-    checkWristLayback(poseFrames, metrics),
-    checkTrunkRotation(poseFrames, metrics),
-    checkArmNotPinned(poseFrames, metrics),
-    checkShoulderNotOpen(poseFrames, metrics),
-    checkContactPoint(poseFrames, metrics),
-    checkRacketHeadLag(poseFrames, metrics),
-    checkRacketHeadDrop(poseFrames, metrics),
+    checkHipRotation(analysisFrames, metrics),
+    checkElbowLead(analysisFrames, metrics),
+    checkWeightTransfer(analysisFrames, metrics),
+    checkWristLayback(analysisFrames, metrics),
+    checkTrunkRotation(analysisFrames, metrics),
+    checkArmNotPinned(analysisFrames, metrics),
+    checkShoulderNotOpen(analysisFrames, metrics),
+    checkContactPoint(analysisFrames, metrics),
+    checkRacketHeadLag(analysisFrames, metrics),
+    checkRacketHeadDrop(analysisFrames, metrics),
     // 新手补充指标
-    checkSplitStep(poseFrames, metrics),
-    checkHeadStability(poseFrames, metrics),
-    checkNonDominantHandSync(poseFrames, metrics),
-    checkKneeExtension(poseFrames, metrics),
-    checkStanceWidth(poseFrames, metrics),
-    checkFollowThroughFinish(poseFrames, metrics),
+    checkSplitStep(analysisFrames, metrics),
+    checkHeadStability(analysisFrames, metrics),
+    checkNonDominantHandSync(analysisFrames, metrics),
+    checkKneeExtension(analysisFrames, metrics),
+    checkStanceWidth(analysisFrames, metrics),
+    checkFollowThroughFinish(analysisFrames, metrics),
   ];
 
   const validCheckpoints = checkpoints.filter(

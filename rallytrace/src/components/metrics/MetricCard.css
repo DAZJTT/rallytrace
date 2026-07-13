@@ -1,37 +1,55 @@
+/* ==========================================================================
+   MetricCard — 指标卡片（运动新粗野主义）
+   等宽记分牌数值 × 品牌色置信度 × 2列硬边框网格
+   ========================================================================== */
+
 .metric-card {
-  border: var(--border-width) solid var(--color-border);
-  background: var(--color-bg-card);
-  box-shadow: var(--shadow-md);
+  border: var(--border-strong) solid var(--color-border-primary);
+  background: var(--color-surface-primary);
+  box-shadow: var(--shadow-offset-md);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
 }
 
+/* 标题栏：白底深色文字 + 底部粗边框（不再黑底白字） */
 .metric-card-title {
-  font-size: var(--font-size-sm);
-  font-weight: 900;
+  font-family: var(--font-display);
+  font-size: var(--text-body-sm);
+  font-weight: var(--weight-black);
   text-transform: uppercase;
-  padding: var(--space-md);
-  border-bottom: var(--border-width) solid var(--color-border);
-  background: var(--color-text);
-  color: #fff;
+  letter-spacing: var(--tracking-wide);
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: var(--border-strong) solid var(--color-border-primary);
+  background: var(--color-surface-primary);
+  color: var(--color-text-primary);
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
+/* 低置信徽章：warning 黄 */
 .metric-card-lowconf {
-  background: var(--color-accent-yellow);
-  color: var(--color-text);
-  padding: 1px 6px;
-  font-size: 10px;
-  font-weight: 700;
+  background: var(--status-warning);
+  color: var(--color-text-inverse);
+  padding: var(--space-3xs) var(--space-xs);
+  font-family: var(--font-mono);
+  font-size: var(--text-label-sm);
+  font-weight: var(--weight-black);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  border: var(--border-default) solid var(--color-border-primary);
+  border-radius: var(--radius-xs);
 }
 
 .metric-card-empty {
   padding: var(--space-xl);
   text-align: center;
-  color: var(--color-text-muted);
-  font-size: var(--font-size-sm);
+  color: var(--color-text-tertiary);
+  font-size: var(--text-body-sm);
+  font-weight: var(--weight-medium);
 }
 
+/* 2列硬边框网格：用边框自然分隔 */
 .metric-card-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -39,9 +57,9 @@
 }
 
 .metric-card-item {
-  padding: var(--space-md);
-  border-bottom: 1px solid var(--color-border);
-  border-right: 1px solid var(--color-border);
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: var(--border-default) solid var(--color-border-tertiary);
+  border-right: var(--border-default) solid var(--color-border-tertiary);
 }
 
 .metric-card-item:nth-child(2n) {
@@ -52,75 +70,111 @@
   border-bottom: none;
 }
 
+/* 标签：小号大写 */
 .metric-card-item-label {
-  font-size: var(--font-size-xs);
-  font-weight: 700;
+  font-family: var(--font-body);
+  font-size: var(--text-label-md);
+  font-weight: var(--weight-bold);
   text-transform: uppercase;
-  color: var(--color-text-muted);
-  margin-bottom: 4px;
-}
-
-.metric-card-item-value {
-  font-size: var(--font-size-2xl);
-  font-weight: 900;
-  color: var(--color-accent);
-  font-variant-numeric: tabular-nums;
-}
-
-.metric-card-item-unit {
-  font-size: var(--font-size-sm);
-  font-weight: 700;
+  letter-spacing: var(--tracking-wide);
   color: var(--color-text-secondary);
-  margin-left: 2px;
+  margin-bottom: var(--space-2xs);
 }
 
+/* 数值：等宽字体记分牌感 */
+.metric-card-item-value {
+  font-family: var(--font-mono);
+  font-size: var(--text-data-xl);
+  font-weight: var(--weight-black);
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-tight);
+}
+
+/* 单位：小号次级色 */
+.metric-card-item-unit {
+  font-family: var(--font-mono);
+  font-size: var(--text-body-sm);
+  font-weight: var(--weight-bold);
+  color: var(--color-text-secondary);
+  margin-left: var(--space-2xs);
+}
+
+/* 描述：极小号弱文字 */
 .metric-card-item-desc {
-  font-size: 10px;
-  color: var(--color-text-muted);
-  margin-top: 4px;
-  line-height: 1.4;
+  font-family: var(--font-body);
+  font-size: var(--text-label-sm);
+  color: var(--color-text-tertiary);
+  margin-top: var(--space-2xs);
+  line-height: var(--leading-snug);
 }
 
+/* 底部置信度区 */
 .metric-card-footer {
-  padding: var(--space-md);
-  border-top: var(--border-width) solid var(--color-border);
+  padding: var(--space-md) var(--space-lg);
+  border-top: var(--border-strong) solid var(--color-border-primary);
+  background: var(--color-surface-secondary);
 }
 
 .metric-card-conf {
   display: flex;
   align-items: center;
   gap: var(--space-sm);
-  font-size: var(--font-size-xs);
-  font-weight: 700;
+  font-family: var(--font-mono);
+  font-size: var(--text-label-md);
+  font-weight: var(--weight-bold);
   color: var(--color-text-secondary);
   margin-bottom: var(--space-sm);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  font-variant-numeric: tabular-nums;
 }
 
+/* 置信度条：凹陷底 + 粗边框 */
 .metric-card-conf-bar {
   flex: 1;
-  height: 8px;
-  background: var(--color-bg);
-  border: 2px solid var(--color-border);
+  height: var(--space-md);
+  background: var(--color-surface-inset);
+  border: var(--border-default) solid var(--color-border-primary);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
 }
 
+/* 置信度填充：品牌荧光黄绿 */
 .metric-card-conf-fill {
   height: 100%;
-  background: var(--color-accent);
-  transition: width var(--transition-normal);
+  background: var(--color-brand);
+  border-right: var(--border-default) solid var(--color-border-primary);
+  transition: width var(--motion-default) var(--ease-out);
 }
 
+/* 免责声明：凹陷徽章 */
 .metric-card-disclaimer {
-  font-size: 10px;
-  color: var(--color-text-muted);
-  line-height: 1.4;
+  font-family: var(--font-body);
+  font-size: var(--text-label-sm);
+  color: var(--color-text-tertiary);
+  line-height: var(--leading-snug);
   padding: var(--space-sm);
-  background: var(--color-bg);
-  border: 2px solid var(--color-border);
+  background: var(--color-surface-inset);
+  border: var(--border-default) solid var(--color-border-primary);
+  border-radius: var(--radius-xs);
 }
 
+/* 响应式：手机端单列 */
 @media (max-width: 390px) {
   .metric-card-grid { grid-template-columns: 1fr; }
   .metric-card-item { border-right: none; }
-  .metric-card-item:nth-child(n+3) { border-bottom: 1px solid var(--color-border); }
+  .metric-card-item:nth-child(n+3) { border-bottom: var(--border-default) solid var(--color-border-tertiary); }
   .metric-card-item:last-child { border-bottom: none; }
+  .metric-card-item-value { font-size: var(--text-data-lg); }
+  .metric-card-title { padding: var(--space-sm) var(--space-md); }
+  .metric-card-item { padding: var(--space-sm) var(--space-md); }
+  .metric-card-footer { padding: var(--space-sm) var(--space-md); }
+}
+
+/* 响应式：平板—保持 2 列 */
+@media (max-width: 768px) {
+  .metric-card-grid { grid-template-columns: repeat(2, 1fr); }
 }

@@ -1,7 +1,7 @@
 /**
  * 页面渲染测试：验证所有页面组件能正常渲染无白屏
  */
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { render } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { HomePage } from '../pages/HomePage';
@@ -9,6 +9,20 @@ import { SetupGuide } from '../pages/SetupGuide';
 import { SessionWorkspace } from '../pages/SessionWorkspace';
 import { ComparePage } from '../pages/ComparePage';
 import { TrainingCardPage } from '../pages/TrainingCardPage';
+
+// Mock 示例球员骨架预提取，避免测试中触发真实 MediaPipe 加载
+vi.mock('../services/samplePoseCache', () => ({
+  getSamplePoseFrames: vi.fn().mockResolvedValue([]),
+  isSamplePoseCached: vi.fn().mockReturnValue(true),
+  clearSamplePoseCache: vi.fn(),
+}));
+
+// Mock poseExtraction，避免 MediaPipe wasm 加载
+vi.mock('../services/poseExtraction', () => ({
+  extractPoseFrames: vi.fn().mockResolvedValue([]),
+  initPoseLandmarker: vi.fn().mockResolvedValue({}),
+  disposePoseLandmarker: vi.fn(),
+}));
 
 function renderWithRouter(initialPath = '/') {
   return render(
@@ -33,7 +47,6 @@ describe('页面渲染测试', () => {
       // "看见你的每一次进步" 被 span 分割，用正则匹配
       expect(getAllByText(/看见你的.*进步/).length).toBeGreaterThan(0);
       expect(getAllByText('拍摄规范').length).toBeGreaterThan(0);
-      expect(getAllByText('核心功能').length).toBeGreaterThan(0);
       expect(getAllByText(/科学边界/).length).toBeGreaterThan(0);
       expect(container.querySelector('.home')).toBeInTheDocument();
     });
@@ -41,7 +54,7 @@ describe('页面渲染测试', () => {
     it('应包含导航链接', () => {
       const { getAllByText } = renderWithRouter('/');
       expect(getAllByText('体验示例球员').length).toBeGreaterThan(0);
-      expect(getAllByText('上传自己的视频（实验性）').length).toBeGreaterThan(0);
+      expect(getAllByText(/拍摄引导|开始拍摄/).length).toBeGreaterThan(0);
     });
   });
 

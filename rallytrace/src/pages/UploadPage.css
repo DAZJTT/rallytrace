@@ -1,92 +1,219 @@
+/* ==========================================================================
+   UploadPage — Athletic Neo-Brutalism
+   视频上传页：标题黑体 + 实验性警告 + 示例入口 + 上传器
+   ========================================================================== */
+
 .upload-page {
   display: flex;
   flex-direction: column;
   gap: var(--space-lg);
   max-width: 640px;
   margin: 0 auto;
-  padding: var(--space-xl) 0;
+  padding: var(--space-2xl) 0;
+  font-family: var(--font-body);
 }
 
+/* --------------------------------------------------------------------------
+   标题 — 显示黑体，品牌色高亮块
+   -------------------------------------------------------------------------- */
 .upload-page-title {
-  font-size: var(--font-size-3xl);
-  font-weight: 900;
+  font-family: var(--font-display);
+  font-size: var(--text-display-lg);
+  font-weight: var(--weight-black);
   text-transform: uppercase;
-  letter-spacing: -1px;
-  background: var(--color-accent);
-  color: #fff;
-  padding: 4px 12px;
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-tight);
+  background: var(--color-brand);
+  color: var(--color-brand-fg);
+  padding: var(--space-xs) var(--space-md);
   display: inline-block;
   align-self: flex-start;
+  border: var(--border-strong) solid var(--color-border-primary);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-offset-sm);
 }
 
+/* --------------------------------------------------------------------------
+   说明文字
+   -------------------------------------------------------------------------- */
 .upload-page-desc {
-  font-size: var(--font-size-base);
+  font-family: var(--font-body);
+  font-size: var(--text-body-md);
   color: var(--color-text-secondary);
-  line-height: 1.7;
-  font-weight: 500;
+  line-height: var(--leading-relaxed);
+  font-weight: var(--weight-medium);
 }
 
+/* --------------------------------------------------------------------------
+   实验性警告区 — status-warning 背景
+   -------------------------------------------------------------------------- */
 .upload-page-notice {
-  background: var(--color-bg-card);
-  border: var(--border-width) solid var(--color-border);
+  background: var(--status-warning-bg);
+  border: var(--border-default) solid var(--status-warning-border);
+  border-left: var(--border-strong) solid var(--status-warning);
+  border-radius: var(--radius-sm);
   padding: var(--space-md) var(--space-lg);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-offset-xs);
 }
 
 .upload-page-notice h3 {
-  font-size: var(--font-size-sm);
-  font-weight: 900;
+  font-family: var(--font-display);
+  font-size: var(--text-heading-sm);
+  font-weight: var(--weight-black);
   text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: var(--status-warning-fg);
   margin-bottom: var(--space-sm);
 }
 
 .upload-page-notice ul {
   list-style: none;
   padding: 0;
+  margin: 0;
 }
 
 .upload-page-notice li {
-  font-size: var(--font-size-xs);
+  font-family: var(--font-body);
+  font-size: var(--text-label-md);
   color: var(--color-text-secondary);
-  padding: 4px 0 4px 16px;
+  padding: var(--space-2xs) 0 var(--space-2xs) var(--space-md);
   position: relative;
+  line-height: var(--leading-normal);
+  font-weight: var(--weight-medium);
 }
 
 .upload-page-notice li::before {
-  content: '·';
+  content: '▸';
   position: absolute;
-  left: 4px;
-  font-weight: 900;
+  left: 0;
+  top: var(--space-2xs);
+  font-weight: var(--weight-black);
+  color: var(--status-warning);
+  font-family: var(--font-mono);
+  font-size: var(--text-label-sm);
 }
 
-.upload-page-uploader {
-  background: var(--color-bg-card);
-  border: var(--border-width) solid var(--color-border);
-  padding: var(--space-lg);
-  box-shadow: var(--shadow-md);
-}
-
+/* --------------------------------------------------------------------------
+   示例视频入口
+   -------------------------------------------------------------------------- */
 .upload-page-sample {
   display: flex;
   flex-direction: column;
   gap: var(--space-xs);
   padding: var(--space-md) var(--space-lg);
-  border: var(--border-width) solid var(--color-border);
-  background: var(--color-bg-card);
-  box-shadow: var(--shadow-sm);
+  border: var(--border-strong) solid var(--color-border-primary);
+  background: var(--color-brand-soft);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-offset-sm);
+  transition: transform var(--motion-default) var(--ease-out),
+              box-shadow var(--motion-default) var(--ease-out);
+}
+
+.upload-page-sample:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-offset-md);
 }
 
 .upload-page-sample-hint {
-  font-size: var(--font-size-xs);
+  font-family: var(--font-mono);
+  font-size: var(--text-label-sm);
   color: var(--color-text-secondary);
-  font-weight: 500;
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-normal);
 }
 
+/* 示例视频处理进度 */
+.upload-page-sample-progress {
+  margin-top: var(--space-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.upload-page-sample-progress-header {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: var(--text-label-sm);
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-text-primary);
+}
+
+.upload-page-sample-progress-bar {
+  height: 8px;
+  background: var(--color-surface-secondary);
+  border: var(--border-default) solid var(--color-border-primary);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+}
+
+.upload-page-sample-progress-fill {
+  height: 100%;
+  background: var(--color-brand);
+  transition: width var(--motion-fast) var(--ease-out);
+}
+
+.upload-page-sample-error {
+  margin-top: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--status-danger-bg);
+  border: var(--border-default) solid var(--status-danger);
+  border-radius: var(--radius-xs);
+  color: var(--status-danger-fg);
+  font-family: var(--font-body);
+  font-size: var(--text-label-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+/* --------------------------------------------------------------------------
+   上传器容器
+   -------------------------------------------------------------------------- */
+.upload-page-uploader {
+  background: var(--color-surface-primary);
+  border: var(--border-strong) solid var(--color-border-primary);
+  border-radius: var(--radius-sm);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-offset-md);
+  transition: transform var(--motion-default) var(--ease-out),
+              box-shadow var(--motion-default) var(--ease-out);
+}
+
+.upload-page-uploader:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-offset-lg);
+}
+
+/* --------------------------------------------------------------------------
+   响应式 — 390px 手机
+   -------------------------------------------------------------------------- */
 @media (max-width: 390px) {
   .upload-page {
     padding: var(--space-md) 0;
+    gap: var(--space-md);
   }
+
   .upload-page-title {
-    font-size: var(--font-size-2xl);
+    font-size: var(--text-heading-xl);
+    padding: var(--space-2xs) var(--space-sm);
   }
+
+  .upload-page-notice {
+    padding: var(--space-sm) var(--space-md);
+  }
+
+  .upload-page-uploader {
+    padding: var(--space-md);
+  }
+}
+
+@media (max-width: 768px) {
+  .upload-page-notice { padding: var(--space-md); }
+  .upload-page-sample { padding: var(--space-md); }
+  .upload-page-uploader { padding: var(--space-md); }
+  .upload-page button { min-height: var(--touch-target-min); }
 }

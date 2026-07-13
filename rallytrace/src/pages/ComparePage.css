@@ -1,34 +1,50 @@
+/* ==========================================================================
+   ComparePage — Athletic Neo-Brutalism
+   前后对比页面：证据条目 / 骨架叠加区 / 指标对比
+   ========================================================================== */
+
 .compare {
   display: flex;
   flex-direction: column;
-  gap: var(--space-lg);
+  gap: var(--space-xl);
 }
 
 .compare-title {
-  font-size: var(--font-size-3xl);
-  font-weight: 900;
+  font-family: var(--font-display);
+  font-size: var(--text-display-lg);
+  font-weight: var(--weight-black);
   text-transform: uppercase;
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-tight);
   display: flex;
   align-items: baseline;
   gap: var(--space-md);
   flex-wrap: wrap;
+  color: var(--color-text-primary);
 }
 
 .compare-subtitle {
-  font-size: var(--font-size-base);
-  font-weight: 700;
+  font-family: var(--font-body);
+  font-size: var(--text-body-md);
+  font-weight: var(--weight-bold);
   color: var(--color-text-secondary);
+  letter-spacing: var(--tracking-wide);
 }
 
 .compare-section-title {
-  font-size: var(--font-size-xl);
-  font-weight: 900;
+  font-family: var(--font-display);
+  font-size: var(--text-heading-lg);
+  font-weight: var(--weight-black);
   text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
   margin-bottom: var(--space-md);
   display: inline-block;
-  background: var(--color-accent);
-  color: #fff;
-  padding: 4px 12px;
+  background: var(--color-brand);
+  color: var(--color-brand-fg);
+  padding: var(--space-2xs) var(--space-md);
+  border: var(--border-default) solid var(--color-border-primary);
+  box-shadow: var(--shadow-offset-sm);
+  border-radius: var(--radius-xs);
 }
 
 /* 指标对比卡片 */
@@ -39,9 +55,17 @@
 }
 
 .compare-card {
-  background: var(--color-bg-card);
-  border: var(--border-width) solid var(--color-border);
-  box-shadow: var(--shadow-md);
+  background: var(--color-surface-primary);
+  border: var(--border-strong) solid var(--color-border-primary);
+  box-shadow: var(--shadow-offset-md);
+  border-radius: var(--radius-sm);
+  transition: transform var(--motion-fast) var(--ease-out),
+              box-shadow var(--motion-fast) var(--ease-out);
+}
+
+.compare-card:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-offset-lg);
 }
 
 .compare-card-header {
@@ -49,15 +73,17 @@
   align-items: center;
   justify-content: space-between;
   padding: var(--space-md);
-  border-bottom: var(--border-width) solid var(--color-border);
-  background: var(--color-text);
-  color: #fff;
+  border-bottom: var(--border-strong) solid var(--color-border-primary);
+  background: var(--color-text-primary);
+  color: var(--color-text-inverse);
 }
 
 .compare-card-label {
-  font-size: var(--font-size-sm);
-  font-weight: 900;
+  font-family: var(--font-display);
+  font-size: var(--text-body-sm);
+  font-weight: var(--weight-black);
   text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
 }
 
 .compare-card-body {
@@ -73,61 +99,82 @@
 }
 
 .compare-card-col-label {
-  font-size: var(--font-size-xs);
-  font-weight: 700;
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-bold);
   text-transform: uppercase;
-  color: var(--color-text-muted);
-  margin-bottom: 4px;
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-text-tertiary);
+  margin-bottom: var(--space-2xs);
 }
 
 .compare-card-col-value {
-  font-size: var(--font-size-3xl);
-  font-weight: 900;
-  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: var(--text-display-lg);
+  font-weight: var(--weight-black);
   font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+  line-height: var(--leading-tight);
+  color: var(--color-cobalt);
+}
+
+/* 复测列（当前值）继承 inline directionColor，未设置时回落品牌色 */
+.compare-card-col:last-child .compare-card-col-value {
+  color: var(--color-brand-active);
 }
 
 .compare-card-col-range {
-  font-size: 10px;
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
   color: var(--color-text-secondary);
-  margin-top: 4px;
-  font-weight: 700;
+  margin-top: var(--space-2xs);
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
 }
 
 .compare-card-col-n {
-  font-size: 10px;
-  color: var(--color-text-muted);
-  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  color: var(--color-text-tertiary);
+  margin-top: var(--space-3xs);
+  font-variant-numeric: tabular-nums;
 }
 
 .compare-card-arrow {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-2xs);
 }
 
 .compare-card-change {
-  font-size: var(--font-size-base);
-  font-weight: 900;
-  padding: 2px 8px;
-  background: var(--color-bg);
-  border: 2px solid var(--color-border);
+  font-family: var(--font-mono);
+  font-size: var(--text-body-md);
+  font-weight: var(--weight-black);
+  padding: var(--space-3xs) var(--space-sm);
+  background: var(--color-brand-soft);
+  border: var(--border-default) solid var(--color-border-primary);
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+  border-radius: var(--radius-xs);
 }
 
 .compare-card-arrow-icon {
-  font-size: var(--font-size-xl);
-  font-weight: 900;
-  color: var(--color-text-muted);
+  font-family: var(--font-display);
+  font-size: var(--text-heading-lg);
+  font-weight: var(--weight-black);
+  color: var(--color-text-tertiary);
 }
 
 .compare-card-conf {
   padding: var(--space-sm) var(--space-md);
-  border-top: var(--border-width) solid var(--color-border);
-  font-size: var(--font-size-xs);
-  font-weight: 700;
+  border-top: var(--border-default) solid var(--color-border-primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-bold);
   color: var(--color-text-secondary);
-  background: var(--color-bg);
+  background: var(--color-surface-secondary);
+  font-variant-numeric: tabular-nums;
 }
 
 /* 正手技术要点对比 */
@@ -136,10 +183,12 @@
 }
 
 .compare-section-desc {
-  font-size: var(--font-size-sm);
+  font-family: var(--font-body);
+  font-size: var(--text-body-sm);
   color: var(--color-text-secondary);
   margin-bottom: var(--space-md);
-  font-weight: 500;
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-normal);
 }
 
 .compare-cp-grid {
@@ -149,38 +198,44 @@
 }
 
 .compare-cp-item {
-  background: var(--color-bg-card);
-  border: var(--border-width) solid var(--color-border);
-  box-shadow: var(--shadow-sm);
+  background: var(--color-surface-primary);
+  border: var(--border-default) solid var(--color-border-primary);
+  box-shadow: var(--shadow-offset-xs);
   padding: var(--space-md);
   text-align: center;
-  transition: all var(--transition-fast);
+  border-radius: var(--radius-xs);
+  transition: transform var(--motion-fast) var(--ease-out),
+              box-shadow var(--motion-fast) var(--ease-out);
 }
 
 .compare-cp-item:hover {
   transform: translate(-1px, -1px);
-  box-shadow: 3px 3px 0 0 var(--color-border);
+  box-shadow: var(--shadow-offset-sm);
 }
 
 .compare-cp-name {
-  font-size: var(--font-size-sm);
-  font-weight: 900;
+  font-family: var(--font-display);
+  font-size: var(--text-body-sm);
+  font-weight: var(--weight-black);
   margin-bottom: var(--space-sm);
   text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-text-primary);
 }
 
 .compare-cp-statuses {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: var(--space-2xs);
   flex-wrap: wrap;
 }
 
 .compare-cp-arrow {
-  font-size: var(--font-size-base);
-  font-weight: 900;
-  color: var(--color-text-muted);
+  font-family: var(--font-display);
+  font-size: var(--text-body-md);
+  font-weight: var(--weight-black);
+  color: var(--color-text-tertiary);
 }
 
 /* 证据对比 */
@@ -195,13 +250,21 @@
 }
 
 .compare-evidence-card {
-  background: var(--color-bg-card);
-  border: var(--border-width) solid var(--color-border);
-  box-shadow: var(--shadow-md);
+  background: var(--color-surface-primary);
+  border: var(--border-strong) solid var(--color-border-primary);
+  box-shadow: var(--shadow-offset-md);
   padding: var(--space-lg);
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
+  border-radius: var(--radius-sm);
+  transition: transform var(--motion-fast) var(--ease-out),
+              box-shadow var(--motion-fast) var(--ease-out);
+}
+
+.compare-evidence-card:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-offset-lg);
 }
 
 .compare-evidence-header {
@@ -209,10 +272,11 @@
 }
 
 .compare-evidence-text {
-  font-size: var(--font-size-sm);
-  color: var(--color-text);
-  line-height: 1.6;
-  font-weight: 500;
+  font-family: var(--font-body);
+  font-size: var(--text-body-sm);
+  color: var(--color-text-primary);
+  line-height: var(--leading-relaxed);
+  font-weight: var(--weight-medium);
 }
 
 .compare-evidence-pairs {
@@ -222,19 +286,22 @@
 }
 
 .compare-evidence-caveat {
-  font-size: 10px;
-  color: var(--color-text-muted);
-  font-weight: 700;
+  font-family: var(--font-body);
+  font-size: var(--text-caption);
+  color: var(--status-warning-fg);
+  font-weight: var(--weight-bold);
   margin-top: auto;
   padding-top: var(--space-sm);
+  border-top: var(--border-thin) dashed var(--color-border-tertiary);
 }
 
 /* 训练卡 */
 .compare-training-card {
-  background: var(--color-bg-card);
-  border: var(--border-width) solid var(--color-border);
-  box-shadow: var(--shadow-lg);
+  background: var(--color-surface-primary);
+  border: var(--border-strong) solid var(--color-border-primary);
+  box-shadow: var(--shadow-offset-lg);
   padding: var(--space-xl);
+  border-radius: var(--radius-sm);
 }
 
 .compare-training-header {
@@ -242,51 +309,64 @@
 }
 
 .compare-training-instruction {
-  font-size: var(--font-size-lg);
-  font-weight: 700;
-  line-height: 1.7;
+  font-family: var(--font-display);
+  font-size: var(--text-heading-sm);
+  font-weight: var(--weight-black);
+  line-height: var(--leading-relaxed);
   margin-bottom: var(--space-md);
   padding: var(--space-md);
-  background: rgba(255, 107, 53, 0.08);
-  border: 2px solid var(--color-accent);
+  background: var(--color-brand);
+  color: var(--color-brand-fg);
+  border: var(--border-strong) solid var(--color-border-primary);
+  box-shadow: var(--shadow-offset-sm);
+  border-radius: var(--radius-xs);
 }
 
 .compare-training-reason {
-  font-size: var(--font-size-sm);
+  font-family: var(--font-body);
+  font-size: var(--text-body-sm);
   color: var(--color-text-secondary);
   margin-bottom: var(--space-lg);
-  font-weight: 500;
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-relaxed);
 }
 
 .compare-training-actions {
   display: flex;
   gap: var(--space-sm);
+  flex-wrap: wrap;
 }
 
 /* 科学边界 */
 .compare-boundary {
-  background: var(--color-bg-card);
-  border: var(--border-width) solid var(--color-border);
-  box-shadow: var(--shadow-md);
+  background: var(--color-surface-secondary);
+  border: var(--border-default) solid var(--color-border-primary);
+  box-shadow: var(--shadow-offset-sm);
   padding: var(--space-lg);
+  border-radius: var(--radius-xs);
 }
 
 .compare-boundary h3 {
-  font-size: var(--font-size-base);
-  font-weight: 900;
+  font-family: var(--font-display);
+  font-size: var(--text-body-md);
+  font-weight: var(--weight-black);
   text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
   margin-bottom: var(--space-sm);
+  color: var(--color-text-primary);
 }
 
 .compare-boundary p {
-  font-size: var(--font-size-sm);
+  font-family: var(--font-body);
+  font-size: var(--text-body-sm);
   color: var(--color-text-secondary);
-  line-height: 1.6;
+  line-height: var(--leading-relaxed);
+  font-weight: var(--weight-medium);
 }
 
 .compare-footer {
   padding-top: var(--space-lg);
-  border-top: var(--border-width) solid var(--color-border);
+  border-top: var(--border-default) solid var(--color-border-primary);
 }
 
 /* 响应式 */
@@ -299,8 +379,14 @@
 }
 
 @media (max-width: 390px) {
-  .compare-title { font-size: var(--font-size-2xl); }
-  .compare-card-col-value { font-size: var(--font-size-2xl); }
+  .compare-title { font-size: var(--text-heading-xl); }
+  .compare-card-col-value { font-size: var(--text-heading-xl); }
   .compare-cp-grid { grid-template-columns: 1fr; }
   .compare-training-card { padding: var(--space-md); }
+}
+
+@media (max-width: 360px) {
+  .compare-card-body { padding: var(--space-md); }
+  .compare-evidence-card { padding: var(--space-md); }
+  .compare-boundary { padding: var(--space-md); }
 }

@@ -26,14 +26,14 @@ interface TrendChartProps {
 }
 
 const COLORS = [
-  '#ff6b35', // 橙
-  '#2563eb', // 蓝
-  '#059669', // 绿
-  '#d97706', // 深橙
-  '#7c3aed', // 紫
-  '#dc2626', // 红
-  '#0891b2', // 青
-  '#db2777', // 粉
+  'var(--color-brand)', // 橙
+  'var(--color-cobalt)', // 蓝
+  'var(--status-success)', // 绿
+  'var(--status-warning)', // 深橙
+  'var(--color-violet)', // 紫
+  'var(--status-danger)', // 红
+  'var(--color-cobalt)', // 青
+  'var(--color-coral)', // 粉
 ];
 
 export function TrendChart({
@@ -98,52 +98,59 @@ export function TrendChart({
                 <span className="trend-chart-item-unit">{metric.unit}</span>
               </div>
 
-              <svg
-                viewBox={`0 0 ${W} ${H}`}
-                className="trend-chart-svg"
-                preserveAspectRatio="none"
-              >
-                {/* 参考范围带 */}
-                {metric.referenceRange && (() => {
-                  const refY1 = H - padding - ((metric.referenceRange.max - minVal) / valRange) * (H - 2 * padding);
-                  const refY2 = H - padding - ((metric.referenceRange.min - minVal) / valRange) * (H - 2 * padding);
+              <div className="trend-chart-plot">
+                <svg
+                  viewBox={`0 0 ${W} ${H}`}
+                  className="trend-chart-svg"
+                  preserveAspectRatio="none"
+                >
+                  {/* 参考范围带 */}
+                  {metric.referenceRange && (() => {
+                    const refY1 = H - padding - ((metric.referenceRange.max - minVal) / valRange) * (H - 2 * padding);
+                    const refY2 = H - padding - ((metric.referenceRange.min - minVal) / valRange) * (H - 2 * padding);
+                    return (
+                      <rect
+                        x={padding}
+                        y={Math.min(refY1, refY2)}
+                        width={W - 2 * padding}
+                        height={Math.abs(refY2 - refY1)}
+                        fill={color}
+                        fillOpacity={0.1}
+                      />
+                    );
+                  })()}
+
+                  {/* 折线：non-scaling-stroke 保证线宽不被各向异性缩放拉变形 */}
+                  <path
+                    d={pathD}
+                    fill="none"
+                    stroke={color}
+                    strokeWidth={1.5}
+                    strokeLinejoin="round"
+                    strokeLinecap="round"
+                    vectorEffect="non-scaling-stroke"
+                  />
+                </svg>
+
+                {/* 数据点用 HTML div 实现，圆形各向同性，不随 SVG 缩放变形 */}
+                {points.map((p) => {
+                  const selected = p.strokeId === selectedStrokeId;
                   return (
-                    <rect
-                      x={padding}
-                      y={Math.min(refY1, refY2)}
-                      width={W - 2 * padding}
-                      height={Math.abs(refY2 - refY1)}
-                      fill={color}
-                      fillOpacity={0.1}
+                    <button
+                      key={p.strokeId}
+                      type="button"
+                      className={`trend-chart-point${selected ? ' selected' : ''}`}
+                      style={{
+                        left: `${(p.x / W) * 100}%`,
+                        top: `${(p.y / H) * 100}%`,
+                        color,
+                      }}
+                      onClick={() => onSelectStroke(p.strokeId)}
+                      aria-label={`${metric.label}：${p.value.toFixed(metric.unit === '' ? 2 : 0)}${metric.unit}`}
                     />
                   );
-                })()}
-
-                {/* 折线 */}
-                <path
-                  d={pathD}
-                  fill="none"
-                  stroke={color}
-                  strokeWidth={1.5}
-                  strokeLinejoin="round"
-                  strokeLinecap="round"
-                />
-
-                {/* 数据点 */}
-                {points.map((p) => (
-                  <circle
-                    key={p.strokeId}
-                    cx={p.x}
-                    cy={p.y}
-                    r={p.strokeId === selectedStrokeId ? 2.5 : 1.5}
-                    fill={p.strokeId === selectedStrokeId ? color : '#fff'}
-                    stroke={color}
-                    strokeWidth={p.strokeId === selectedStrokeId ? 2 : 1}
-                    className="trend-chart-point"
-                    onClick={() => onSelectStroke(p.strokeId)}
-                  />
-                ))}
-              </svg>
+                })}
+              </div>
 
               <div className="trend-chart-item-range">
                 <span>min {minVal.toFixed(metric.unit === '' ? 2 : 0)}</span>

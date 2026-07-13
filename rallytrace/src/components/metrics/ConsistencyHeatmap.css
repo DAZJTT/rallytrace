@@ -1,0 +1,328 @@
+/* ==========================================================================
+   ConsistencyHeatmap — Athletic Neo-Brutalism
+   一致性热力图：稳定→success, 波动→warning, 离散→danger
+   ========================================================================== */
+
+.consistency-heatmap {
+  border: var(--border-strong) solid var(--color-border-primary);
+  background: var(--color-surface-primary);
+  box-shadow: var(--shadow-offset-md);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+/* 标题栏：白底深色文字 + 底部粗边框，font-display */
+.ch-header {
+  font-family: var(--font-display);
+  font-size: var(--text-heading-md);
+  font-weight: var(--weight-black);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: var(--border-strong) solid var(--color-border-primary);
+  background: var(--color-surface-primary);
+  color: var(--color-text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.ch-title {
+  font-weight: var(--weight-black);
+}
+
+.ch-legend {
+  display: flex;
+  gap: var(--space-md);
+  font-family: var(--font-mono);
+  font-size: var(--text-label-sm);
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+}
+
+.ch-legend-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  color: var(--color-text-secondary);
+}
+
+.ch-dot {
+  width: var(--space-sm);
+  height: var(--space-sm);
+  display: inline-block;
+  border: var(--border-thin) solid var(--color-border-primary);
+  border-radius: var(--radius-xs);
+}
+
+.ch-empty {
+  padding: var(--space-xl);
+  text-align: center;
+  color: var(--color-text-tertiary);
+  font-size: var(--text-body-sm);
+}
+
+/* 概览统计：最稳定 / 最离散 / 有效击球 */
+.ch-overview {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: var(--border-strong) solid var(--color-border-primary);
+  background: var(--color-surface-primary);
+}
+
+.ch-overview-item {
+  padding: var(--space-sm) var(--space-md);
+  text-align: center;
+  border-right: var(--border-default) solid var(--color-border-primary);
+}
+
+.ch-overview-item:last-child {
+  border-right: none;
+}
+
+.ch-overview-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--text-label-sm);
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-text-tertiary);
+  margin-bottom: var(--space-2xs);
+}
+
+.ch-overview-value {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--text-data-lg);
+  font-weight: var(--weight-black);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
+  line-height: var(--leading-tight);
+}
+
+.ch-grid-wrapper {
+  overflow-x: auto;
+  padding: var(--space-sm);
+  background: var(--color-surface-secondary);
+}
+
+.ch-grid {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  background: var(--color-surface-primary);
+  border: var(--border-default) solid var(--color-border-primary);
+}
+
+.ch-corner {
+  font-family: var(--font-display);
+  font-size: var(--text-label-sm);
+  font-weight: var(--weight-black);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  text-align: left;
+  padding: var(--space-xs) var(--space-sm);
+  border: var(--border-default) solid var(--color-border-primary);
+  background: var(--color-surface-secondary);
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  position: sticky;
+  left: 0;
+  z-index: 2;
+}
+
+.ch-col-header {
+  font-family: var(--font-mono);
+  font-size: var(--text-label-sm);
+  font-weight: var(--weight-black);
+  padding: var(--space-xs) var(--space-2xs);
+  border: var(--border-default) solid var(--color-border-primary);
+  background: var(--color-surface-secondary);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  min-width: 48px;
+  text-align: center;
+  transition: background var(--motion-fast) var(--ease-out),
+              color var(--motion-fast) var(--ease-out);
+}
+
+.ch-col-header:hover {
+  background: var(--color-brand-soft);
+  color: var(--color-text-primary);
+}
+
+/* 选中状态用 --color-brand 荧光 */
+.ch-col-header.selected {
+  background: var(--color-brand);
+  color: var(--color-brand-fg);
+  border-color: var(--color-border-primary);
+}
+
+.ch-consistency-col {
+  font-family: var(--font-mono);
+  font-size: var(--text-label-sm);
+  font-weight: var(--weight-black);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  padding: var(--space-xs) var(--space-sm);
+  border: var(--border-default) solid var(--color-border-primary);
+  background: var(--color-surface-secondary);
+  color: var(--color-text-primary);
+  text-align: center;
+  white-space: nowrap;
+  position: sticky;
+  right: 0;
+  z-index: 2;
+}
+
+.ch-row-header {
+  font-family: var(--font-display);
+  font-size: var(--text-label-md);
+  font-weight: var(--weight-black);
+  padding: var(--space-xs) var(--space-sm);
+  border: var(--border-default) solid var(--color-border-primary);
+  background: var(--color-surface-primary);
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+
+/* 单元格 hover 反馈 */
+.ch-cell {
+  padding: var(--space-xs) var(--space-2xs);
+  border: var(--border-default) solid var(--color-border-primary);
+  text-align: center;
+  cursor: pointer;
+  transition: transform var(--motion-fast) var(--ease-out),
+              box-shadow var(--motion-fast) var(--ease-out);
+  min-width: 48px;
+  background: var(--color-surface-primary);
+  position: relative;
+}
+
+.ch-cell:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-offset-xs);
+  z-index: 1;
+}
+
+.ch-cell:active {
+  transform: translate(0, 0);
+  box-shadow: var(--shadow-pressed);
+}
+
+/* 选中状态用 --color-brand 荧光内描边 */
+.ch-cell.selected {
+  border-color: var(--color-border-primary);
+  border-width: var(--border-strong);
+  box-shadow: inset 0 0 0 var(--border-thin) var(--color-brand);
+  z-index: 1;
+}
+
+.ch-cell-value {
+  font-family: var(--font-mono);
+  font-size: var(--text-label-md);
+  font-weight: var(--weight-bold);
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.ch-consistency-cell {
+  padding: var(--space-xs) var(--space-sm);
+  border: var(--border-default) solid var(--color-border-primary);
+  text-align: center;
+  white-space: nowrap;
+  position: sticky;
+  right: 0;
+  z-index: 1;
+  background: var(--color-surface-primary);
+}
+
+/* 一致性标签：stable→success, variable→warning, scattered→danger */
+.ch-consistency-tag {
+  display: inline-block;
+  padding: var(--space-3xs) var(--space-xs);
+  font-family: var(--font-mono);
+  font-size: var(--text-label-sm);
+  font-weight: var(--weight-black);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-text-inverse);
+  margin-bottom: var(--space-2xs);
+  border: var(--border-thin) solid var(--color-border-primary);
+  border-radius: var(--radius-xs);
+  background: var(--status-neutral);
+}
+
+.ch-consistency-cv {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--text-label-sm);
+  font-weight: var(--weight-bold);
+  color: var(--color-text-tertiary);
+  margin-top: var(--space-2xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.ch-hint {
+  padding: var(--space-sm) var(--space-md);
+  border-top: var(--border-strong) solid var(--color-border-primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-label-sm);
+  color: var(--color-text-tertiary);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-normal);
+  background: var(--color-surface-secondary);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+}
+
+/* 响应式：平板 */
+@media (max-width: 768px) {
+  .ch-overview {
+    grid-template-columns: 1fr;
+  }
+  .ch-overview-item {
+    border-right: none;
+    border-bottom: var(--border-default) solid var(--color-border-primary);
+  }
+  .ch-overview-item:last-child {
+    border-bottom: none;
+  }
+  .ch-header {
+    font-size: var(--text-body-md);
+  }
+}
+
+/* 响应式：手机 */
+@media (max-width: 390px) {
+  .ch-legend {
+    gap: var(--space-sm);
+  }
+  .ch-overview-value {
+    font-size: var(--text-data-md);
+  }
+}
+
+/* 横向滚动提示 — 默认隐藏，仅 ≤768px 显示 */
+.ch-scroll-hint {
+  display: none;
+}
+
+/* 响应式：平板—横向滚动提示 */
+@media (max-width: 768px) {
+  .ch-scroll-hint {
+    font-size: var(--text-caption);
+    color: var(--color-text-tertiary);
+    text-align: center;
+    padding: var(--space-xs);
+    font-family: var(--font-mono);
+    display: block;
+  }
+}

@@ -50,7 +50,9 @@ const ASSUMED_FPS = 30;
 /**
  * 加载视频文件到 HTMLVideoElement
  *
- * 创建 Object URL，设置 video.src，等待 loadedmetadata 事件
+ * 创建 Object URL，设置 video.src，等待 loadeddata 事件
+ * （loadeddata 表示首帧已解码，loadedmetadata 仅表示元数据可用）
+ * 等待首帧解码后再 seek，避免 seek 后帧未真正解码导致检测拿到空帧。
  */
 function loadVideoIntoElement(file: File, video: HTMLVideoElement): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -61,18 +63,18 @@ function loadVideoIntoElement(file: File, video: HTMLVideoElement): Promise<stri
     video.src = url;
 
     const onLoaded = () => {
-      video.removeEventListener('loadedmetadata', onLoaded);
+      video.removeEventListener('loadeddata', onLoaded);
       video.removeEventListener('error', onError);
       resolve(url);
     };
     const onError = () => {
-      video.removeEventListener('loadedmetadata', onLoaded);
+      video.removeEventListener('loadeddata', onLoaded);
       video.removeEventListener('error', onError);
       URL.revokeObjectURL(url);
       reject(new Error('视频加载失败，请检查文件格式'));
     };
 
-    video.addEventListener('loadedmetadata', onLoaded);
+    video.addEventListener('loadeddata', onLoaded);
     video.addEventListener('error', onError);
   });
 }
@@ -155,6 +157,19 @@ export async function processVideo(
   const video = document.createElement('video');
   let objectUrl: string | null = null;
 
+  // 将 video 元素挂到 DOM（离屏），确保浏览器真正解码视频帧。
+  // 离屏未挂载的 video 元素在某些浏览器/无头环境下不会触发帧解码，
+  // 导致 MediaPipe detectForVideo 拿到空帧。
+  video.style.position = 'fixed';
+  video.style.left = '-9999px';
+  video.style.top = '0';
+  video.style.width = '2px';
+  video.style.height = '2px';
+  video.style.opacity = '0';
+  video.style.pointerEvents = 'none';
+  video.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(video);
+
   try {
     // 阶段 1: 加载视频
     onProgress?.('loading', 0);
@@ -184,12 +199,19 @@ export async function processVideo(
       warnings.push(`${lowConfFrames.length} 帧姿态置信度较低`);
     }
 
-    // 阶段 3: 检测击球（侧拍视角手腕位移更显著，适当降低阈值）
+    // 阶段 3: 检测击球（深度优化版）
+    // 新算法使用多关节融合速度 + 高斯平滑 + 自适应阈值，
+    // 无需手动调参，使用默认参数即可适配不同视频。
+    // minPeakSpeed 作为自适应阈值的下限，确保不会因自适应过高而漏检。
     onProgress?.('detecting_strokes', 0);
+
     const { strokes, rawFrames } = detectStrokes(frames, {
       handedness: 'RIGHT',
-      minPeakSpeed: captureMode === 'SIDE_PROFILE' ? 0.015 : 0.02,
+      minPeakSpeed: captureMode === 'SIDE_PROFILE' ? 0.012 : 0.010,
+      minStrokeFrames: 6,
+      minGapFrames: 8,
     });
+    console.log(`[videoProcessor] 检测到 ${strokes.length} 个击球片段`);
     onProgress?.('detecting_strokes', 1);
 
     if (strokes.length === 0) {
@@ -237,5 +259,9 @@ export async function processVideo(
     // 清理 video 元素
     video.removeAttribute('src');
     video.load();
+    // 从 DOM 移除离屏 video 元素
+    if (video.parentNode) {
+      video.parentNode.removeChild(video);
+    }
   }
 }

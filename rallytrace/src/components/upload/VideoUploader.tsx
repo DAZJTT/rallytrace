@@ -17,7 +17,7 @@ import {
 import './VideoUploader.css';
 
 interface VideoUploaderProps {
-  onComplete: (result: VideoProcessResult, captureMode: CaptureMode) => void;
+  onComplete: (result: VideoProcessResult, captureMode: CaptureMode, videoFile?: File) => void;
 }
 
 const STAGE_LABELS: Record<ProcessStage, string> = {
@@ -85,7 +85,7 @@ export function VideoUploader({ onComplete }: VideoUploaderProps) {
         setCurrentStage(stage);
         setStageProgress(progress);
       });
-      onComplete(result, captureMode);
+      onComplete(result, captureMode, selectedFile);
     } catch (err) {
       const message = err instanceof Error ? err.message : '处理失败';
       setError(message);
@@ -110,11 +110,18 @@ export function VideoUploader({ onComplete }: VideoUploaderProps) {
           type="file"
           accept="video/*"
           onChange={handleFileSelect}
+          aria-label="选择视频文件"
           style={{ display: 'none' }}
         />
         {selectedFile ? (
           <div className="uploader-file-info">
-            <span className="uploader-file-icon">📹</span>
+            <span className="uploader-file-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="M3 9 L7 9 L8 7 L11 7 L12 9" />
+                <path d="M10 14 L14 12 L14 16 Z" />
+              </svg>
+            </span>
             <span className="uploader-file-name">{selectedFile.name}</span>
             <span className="uploader-file-size">
               {(selectedFile.size / 1024 / 1024).toFixed(1)} MB
@@ -122,7 +129,13 @@ export function VideoUploader({ onComplete }: VideoUploaderProps) {
           </div>
         ) : (
           <div className="uploader-placeholder">
-            <span className="uploader-placeholder-icon">📁</span>
+            <span className="uploader-placeholder-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M3 7 L3 19 a2 2 0 0 0 2 2 L19 21 a2 2 0 0 0 2 -2 L21 9 a2 2 0 0 0 -2 -2 L13 7 L11 5 L5 5 a2 2 0 0 0 -2 2 Z" />
+                <path d="M12 12 L12 17" />
+                <path d="M9.5 14.5 L12 12 L14.5 14.5" />
+              </svg>
+            </span>
             <span className="uploader-placeholder-text">拖拽视频到此处或点击选择</span>
             <span className="uploader-placeholder-hint">支持 MP4 / WebM / MOV</span>
           </div>
@@ -173,7 +186,7 @@ export function VideoUploader({ onComplete }: VideoUploaderProps) {
       {/* 错误提示 */}
       {error && (
         <div className="uploader-error">
-          ⚠️ {error}
+          {error}
         </div>
       )}
 

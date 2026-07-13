@@ -7,6 +7,8 @@ dist/
 # 环境变量（包含敏感信息）
 .env
 .env.local
+.env.production
+.env.production.local
 
 # 编辑器
 .vscode/
@@ -25,3 +27,13 @@ vite.config.d.ts
 
 # 临时测试文件
 test_shell_write.txt
+
+# 测试结果
+test-results/
+.last-run.json
+
+# UI 演示（非生产代码）
+ui-demos/
+
+# 部署包
+dist-deploy.zip
